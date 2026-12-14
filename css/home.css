@@ -801,24 +801,30 @@ body.menu-open .topbar {
     box-shadow: 0 0 0 4px rgba(233, 174, 46, .2), var(--shadow-2);
 }
 
+.products-grid > *,
+.product-card > * { min-width: 0; }
+
 .product-cover {
-    display: grid;
-    place-items: center;
+    position: relative;
     aspect-ratio: 4 / 3;
     border-radius: var(--r-lg);
     background: linear-gradient(150deg, var(--ink-2), var(--ink));
-    padding: var(--s-5);
+    overflow: hidden;
     perspective: 900px;
 }
 
 .product-cover-alt { background: linear-gradient(150deg, #8E3B2A, var(--clay)); }
 
+/* The image fills a fixed box inside the cover and scales down to fit,
+   whatever its real pixel size. drop-shadow follows the book's shape. */
 .product-cover img {
-    max-height: 100%;
-    width: auto;
+    position: absolute;
+    inset: var(--s-5);
+    width: calc(100% - 2 * var(--s-5));
+    height: calc(100% - 2 * var(--s-5));
+    max-width: none;
     object-fit: contain;
-    border-radius: 6px;
-    box-shadow: 0 24px 40px -12px rgba(0, 0, 0, .55);
+    filter: drop-shadow(0 18px 22px rgba(0, 0, 0, .45));
 }
 
 .product-body { display: flex; flex-direction: column; gap: var(--s-3); }
@@ -1677,4 +1683,3 @@ body:has(.checkout-bar:not([hidden])) .to-top { bottom: 5.5rem; }
     .resource-card, .quote-card, .event-card, .gallery-item img,
     .resource-image img, .product-cover, .btn, .social a { transform: none !important; }
 }
-
