@@ -1,249 +1,372 @@
 /* =====================================================================
    Empowered Teachers Forum: animations & polish
-   Load with <script src="js/animations.js" defer></script>.
-   Works on its own: it does not touch the page's forms, events,
-   checkout or Meta Pixel code.
+   Load AFTER css/styles.css. Everything here is additive: motion, hover
+   and press feedback only, never the layout or colours of the sections.
+
+   Rules this file follows:
+   - Only transform and opacity move (smooth on every phone).
+   - Entrances use a strong ease-out; nothing starts from scale(0).
+   - UI feedback (hover, press, focus) stays under 250ms.
+   - Hover effects only on devices that really hover (not touch).
+   - No endless looping motion competing with the content.
+   - Reduced-motion visitors get gentle fades, no movement.
    ===================================================================== */
 
-(function () {
-    "use strict";
+:root {
+    --etf-gold: #D4AF37;
+    --etf-gold-light: #F3DC8B;
+    --etf-gold-dark: #A8841F;
 
-    const root = document.documentElement;
-    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    --etf-ease-out: cubic-bezier(.23, 1, .32, 1);      /* entrances, UI feedback */
+    --etf-ease-in-out: cubic-bezier(.77, 0, .175, 1);  /* things moving on screen */
 
-    // Tells animations.css that JS is running, so hidden-until-revealed
-    // content is never stuck invisible if this file fails to load.
-    root.classList.add("js-anim");
+    --etf-shadow-lift: 0 14px 32px rgba(0, 0, 0, .12);
+}
 
-    function ready(fn) {
-        if (document.readyState === "loading") {
-            document.addEventListener("DOMContentLoaded", fn);
-        } else {
-            fn();
-        }
+html { scroll-behavior: smooth; }
+
+/* ---------------------------------------------------------------
+   1. Scroll progress bar + back-to-top button (added by JS)
+   --------------------------------------------------------------- */
+
+.etf-progress {
+    position: fixed;
+    inset: 0 0 auto 0;
+    height: 3px;
+    z-index: 9999;
+    transform-origin: 0 50%;
+    transform: scaleX(0);
+    background: linear-gradient(90deg, var(--etf-gold-dark), var(--etf-gold), var(--etf-gold-light));
+    pointer-events: none;
+}
+
+.etf-to-top {
+    position: fixed;
+    right: 22px;
+    bottom: 22px;
+    z-index: 9998;
+    width: 48px;
+    height: 48px;
+    border: 0;
+    border-radius: 50%;
+    cursor: pointer;
+    color: #fff;
+    font-size: 18px;
+    background: linear-gradient(135deg, var(--etf-gold-dark), var(--etf-gold));
+    box-shadow: 0 8px 22px rgba(168, 132, 31, .35);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(12px) scale(.95);
+    transition: opacity 250ms var(--etf-ease-out), transform 250ms var(--etf-ease-out), visibility 250ms;
+}
+
+.etf-to-top.is-shown {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+}
+
+/* Leaving is quicker than arriving */
+.etf-to-top:not(.is-shown) { transition-duration: 180ms; }
+
+.etf-to-top:active { transform: scale(.95); transition-duration: 120ms; }
+.etf-to-top:focus-visible { outline: 3px solid var(--etf-gold-light); outline-offset: 3px; }
+
+/* ---------------------------------------------------------------
+   2. Hero entrance: one choreographed sequence on load
+   --------------------------------------------------------------- */
+
+.js-anim .hero-content > * {
+    opacity: 0;
+    animation: etf-rise 700ms var(--etf-ease-out) forwards;
+}
+
+.js-anim .hero-content > :nth-child(1) { animation-delay: 80ms; }
+.js-anim .hero-content > :nth-child(2) { animation-delay: 180ms; }
+.js-anim .hero-content > :nth-child(3) { animation-delay: 300ms; }
+
+.js-anim .hero-image {
+    opacity: 0;
+    animation: etf-settle 900ms var(--etf-ease-out) 150ms forwards;
+}
+
+/* Very slow, small drift so the photo feels alive without pulling focus */
+.hero-image img {
+    animation: etf-float 9s ease-in-out 1.2s infinite;
+}
+
+/* The highlighted words catch the light once, as the headline lands */
+.hero h1 span {
+    background: linear-gradient(100deg, var(--etf-gold-dark) 0%, var(--etf-gold) 35%, var(--etf-gold-light) 50%, var(--etf-gold) 65%, var(--etf-gold-dark) 100%);
+    background-size: 250% auto;
+    background-position: 100% center;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: etf-shine-once 1.6s var(--etf-ease-in-out) 600ms forwards;
+}
+
+/* ---------------------------------------------------------------
+   3. Scroll reveal (JS tags elements with data-reveal)
+   --------------------------------------------------------------- */
+
+.js-anim [data-reveal] {
+    opacity: 0;
+    transition: opacity 600ms var(--etf-ease-out), transform 600ms var(--etf-ease-out);
+    transition-delay: var(--reveal-delay, 0ms);
+}
+
+.js-anim [data-reveal="up"]    { transform: translateY(20px); }
+.js-anim [data-reveal="left"]  { transform: translateX(-28px); }
+.js-anim [data-reveal="right"] { transform: translateX(28px); }
+.js-anim [data-reveal="zoom"]  { transform: scale(.96); }
+
+.js-anim [data-reveal].is-visible {
+    opacity: 1;
+    transform: none;
+}
+
+/* Gold underline that draws in under section titles */
+.section-title::after {
+    content: "";
+    display: block;
+    width: 64px;
+    height: 3px;
+    margin: 14px auto 0;
+    border-radius: 3px;
+    background: linear-gradient(90deg, var(--etf-gold-dark), var(--etf-gold-light));
+    transform: scaleX(0);
+    transition: transform 700ms var(--etf-ease-out) 200ms;
+}
+
+.section-title.is-visible::after,
+html:not(.js-anim) .section-title::after { transform: scaleX(1); }
+
+/* Checklist ticks follow the card in, close together */
+.js-anim .resource-content li {
+    opacity: 0;
+    transform: translateY(6px);
+    transition: opacity 400ms var(--etf-ease-out), transform 400ms var(--etf-ease-out);
+}
+
+.js-anim .resource-content.is-visible li { opacity: 1; transform: none; }
+.resource-content li:nth-child(1) { transition-delay: 200ms; }
+.resource-content li:nth-child(2) { transition-delay: 250ms; }
+.resource-content li:nth-child(3) { transition-delay: 290ms; }
+.resource-content li:nth-child(4) { transition-delay: 325ms; }
+.resource-content li:nth-child(5) { transition-delay: 355ms; }
+.resource-content li:nth-child(6) { transition-delay: 380ms; }
+
+/* Event cards loaded from the server: quick cascade */
+.event-card {
+    animation: etf-rise 450ms var(--etf-ease-out) both;
+}
+.event-card:nth-child(2) { animation-delay: 50ms; }
+.event-card:nth-child(3) { animation-delay: 90ms; }
+.event-card:nth-child(4) { animation-delay: 120ms; }
+.event-card:nth-child(n+5) { animation-delay: 140ms; }
+
+/* ---------------------------------------------------------------
+   4. Press feedback: every button answers the moment it's pressed
+   --------------------------------------------------------------- */
+
+.btn,
+.btn-primary,
+#joinForm button,
+#eventRegisterForm button,
+.event-card button:not([disabled]),
+.nav-toggle {
+    transition: transform 160ms var(--etf-ease-out), box-shadow 200ms ease, filter 200ms ease;
+}
+
+.btn:active,
+.btn-primary:active,
+#joinForm button:active,
+#eventRegisterForm button:active,
+.event-card button:not([disabled]):active,
+.nav-toggle:active {
+    transform: scale(.97);
+}
+
+/* ---------------------------------------------------------------
+   5. Hover effects: mouse and trackpad only (no sticky hover on phones)
+   --------------------------------------------------------------- */
+
+.card,
+.resource-card,
+.event-card,
+.stat {
+    transition: transform 250ms var(--etf-ease-out), box-shadow 250ms ease;
+}
+
+.resource-image,
+.product-image,
+.featured-event-image { overflow: hidden; }
+
+.resource-image img,
+.product-image img,
+.featured-event-image img {
+    transition: transform 500ms var(--etf-ease-out);
+}
+
+#navLinks a { position: relative; }
+
+#navLinks a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -6px;
+    height: 2px;
+    background: var(--etf-gold);
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 200ms var(--etf-ease-out);
+}
+
+/* Keyboard users still see where they are, without waiting for motion */
+#navLinks a:focus-visible::after { transform: scaleX(1); transition: none; }
+
+.social a { display: inline-block; transition: transform 200ms var(--etf-ease-out), color 200ms ease; }
+
+@media (hover: hover) and (pointer: fine) {
+
+    .btn:hover,
+    .btn-primary:hover,
+    #joinForm button:hover,
+    #eventRegisterForm button:hover,
+    .event-card button:not([disabled]):hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 22px rgba(168, 132, 31, .28);
     }
 
-    ready(function () {
+    .btn:hover:active,
+    .btn-primary:hover:active,
+    #joinForm button:hover:active,
+    #eventRegisterForm button:hover:active,
+    .event-card button:not([disabled]):hover:active {
+        transform: scale(.97);
+        box-shadow: none;
+    }
 
-        // -----------------------------------------------------------
-        // 1. Scroll reveal
-        // -----------------------------------------------------------
+    .card:hover,
+    .resource-card:hover,
+    .event-card:not(.event-card-ended):hover,
+    .stat:hover {
+        transform: translateY(-4px);
+        box-shadow: var(--etf-shadow-lift);
+    }
 
-        // [selector, direction, stagger between siblings in seconds]
-        const revealGroups = [
-            [".community-heading", "up", 0],
-            [".featured-event-left", "left", 0],
-            [".featured-event-right", "right", 0],
-            [".resources > .container > .section-title, .resources > .container > .section-text", "up", 0.1],
-            [".resource-card:not(.reverse) .resource-image", "left", 0],
-            [".resource-card:not(.reverse) .resource-content", "right", 0.1],
-            [".resource-card.reverse .resource-image", "right", 0],
-            [".resource-card.reverse .resource-content", "left", 0.1],
-            [".products h2, .products .section-text", "up", 0.1],
-            ["#productCards .card", "up", 0.15],
-            [".testimonials .section-title", "up", 0],
-            [".testimonials .card", "up", 0.15],
-            [".team-teaser .container > *", "up", 0.12],
-            [".stats .stat", "zoom", 0.15],
-            [".events > .container > .section-title, .events > .container > .section-text", "up", 0.1],
-            ["#join .community-text, #joinForm", "up", 0.15],
-            [".location-text", "left", 0],
-            [".location-map", "right", 0.1],
-            ["footer .social, footer p", "up", 0.08]
-        ];
+    .resource-card:hover .resource-image img,
+    .card:hover .product-image img,
+    .featured-event:hover .featured-event-image img {
+        transform: scale(1.04);
+    }
 
-        const toReveal = [];
+    #navLinks a:hover::after {
+        transform: scaleX(1);
+        transform-origin: left;
+    }
 
-        revealGroups.forEach(function ([selector, direction, stagger]) {
-            document.querySelectorAll(selector).forEach(function (el, i) {
-                if (el.hasAttribute("data-reveal")) return;
-                el.setAttribute("data-reveal", direction);
-                el.style.setProperty("--reveal-delay", (i * stagger).toFixed(2) + "s");
-                toReveal.push(el);
-            });
-        });
+    .social a:hover { transform: translateY(-3px); color: var(--etf-gold); }
 
-        // Section titles that weren't in a group still get the gold underline.
-        document.querySelectorAll(".section-title").forEach(function (el) {
-            if (!toReveal.includes(el)) toReveal.push(el);
-        });
+    .etf-to-top:hover { transform: translateY(-3px); }
+    .etf-to-top:hover:active { transform: scale(.95); }
 
-        // Once revealed, drop data-reveal so the element's own hover
-        // effects (lift, tilt) are free to use transform again.
-        function finishReveal(el) {
-            el.classList.add("is-visible");
-            if (!el.hasAttribute("data-reveal")) return;
-            const delay = parseFloat(el.style.getPropertyValue("--reveal-delay")) || 0;
-            setTimeout(function () {
-                el.removeAttribute("data-reveal");
-                el.style.removeProperty("--reveal-delay");
-            }, (delay + 0.9) * 1000);
-        }
+    .event-modal-close:hover { transform: rotate(90deg); }
+}
 
-        if (reduceMotion || !("IntersectionObserver" in window)) {
-            toReveal.forEach(finishReveal);
-        } else {
-            const revealObserver = new IntersectionObserver(function (entries) {
-                entries.forEach(function (entry) {
-                    if (!entry.isIntersecting) return;
-                    finishReveal(entry.target);
-                    revealObserver.unobserve(entry.target);
-                });
-            }, { threshold: 0.15, rootMargin: "0px 0px -40px 0px" });
+/* Product cards tilt toward the mouse: JS springs the transform itself,
+   so the CSS transition on transform is switched off while it does. */
+.products .card[data-tilting] { transition: box-shadow 250ms ease; }
 
-            toReveal.forEach(function (el) { revealObserver.observe(el); });
-        }
+/* Selected product: clear state change, not decoration */
+.card:has(.offer-checkbox:checked) {
+    outline: 2px solid var(--etf-gold);
+    outline-offset: 4px;
+    box-shadow: 0 0 0 6px rgba(212, 175, 55, .15);
+}
 
-        // -----------------------------------------------------------
-        // 2. Stats count up ("150+" keeps its "+")
-        // -----------------------------------------------------------
+/* ---------------------------------------------------------------
+   6. Modal, checkout bar, success card, forms
+   --------------------------------------------------------------- */
 
-        function countUp(el) {
-            const match = el.textContent.trim().match(/^(\d[\d,]*)(.*)$/);
-            if (!match) return;
+.event-modal:not([hidden]) {
+    animation: etf-fade 200ms ease both;
+}
 
-            const target = parseInt(match[1].replace(/,/g, ""), 10);
-            const suffix = match[2];
-            const duration = 1600;
-            const start = performance.now();
+/* Modals stay centred, so they scale from the centre */
+.event-modal:not([hidden]) .event-modal-content {
+    animation: etf-modal-in 300ms var(--etf-ease-out) both;
+}
 
-            function frame(now) {
-                const t = Math.min((now - start) / duration, 1);
-                const eased = 1 - Math.pow(1 - t, 3);
-                el.textContent = Math.round(target * eased).toLocaleString() + suffix;
-                if (t < 1) {
-                    requestAnimationFrame(frame);
-                } else {
-                    el.classList.add("is-counted");
-                }
-            }
+.event-modal-close { transition: transform 200ms var(--etf-ease-out); }
 
-            el.textContent = "0" + suffix;
-            requestAnimationFrame(frame);
-        }
+/* Checkout bar shows and hides as boxes are ticked, so it uses a
+   transition (interruptible) rather than a keyframe that restarts. */
+.checkout-bar {
+    transition: opacity 250ms var(--etf-ease-out), transform 250ms var(--etf-ease-out);
+}
 
-        const statNumbers = document.querySelectorAll(".stat h2");
+@starting-style {
+    .checkout-bar:not([hidden]) {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+}
 
-        if (!reduceMotion && "IntersectionObserver" in window && statNumbers.length) {
-            const statObserver = new IntersectionObserver(function (entries) {
-                entries.forEach(function (entry) {
-                    if (!entry.isIntersecting) return;
-                    countUp(entry.target);
-                    statObserver.unobserve(entry.target);
-                });
-            }, { threshold: 0.6 });
+.success-card { animation: etf-settle 400ms var(--etf-ease-out) both; }
+.success-card .icon { display: inline-block; animation: etf-pop 500ms var(--etf-ease-out) 120ms both; }
 
-            statNumbers.forEach(function (el) { statObserver.observe(el); });
-        }
+/* Focus is keyboard-driven: instant glow, no movement */
+#joinForm input:focus,
+#eventRegisterForm input:focus {
+    border-color: var(--etf-gold);
+    box-shadow: 0 0 0 4px rgba(212, 175, 55, .2);
+}
 
-        // -----------------------------------------------------------
-        // 3. Scroll progress bar + back-to-top button
-        // -----------------------------------------------------------
+/* ---------------------------------------------------------------
+   Keyframes
+   --------------------------------------------------------------- */
 
-        const progress = document.createElement("div");
-        progress.className = "etf-progress";
-        progress.setAttribute("aria-hidden", "true");
-        document.body.appendChild(progress);
+@keyframes etf-rise       { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+@keyframes etf-settle     { from { opacity: 0; transform: scale(.96); } to { opacity: 1; transform: none; } }
+@keyframes etf-fade       { from { opacity: 0; } to { opacity: 1; } }
+@keyframes etf-float      { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+@keyframes etf-shine-once { from { background-position: 100% center; } to { background-position: 0% center; } }
+@keyframes etf-pop        { 0% { opacity: 0; transform: scale(.8); } 60% { opacity: 1; transform: scale(1.06); } 100% { transform: scale(1); } }
+@keyframes etf-modal-in   { from { opacity: 0; transform: translateY(8px) scale(.96); } to { opacity: 1; transform: none; } }
 
-        const toTop = document.createElement("button");
-        toTop.type = "button";
-        toTop.className = "etf-to-top";
-        toTop.setAttribute("aria-label", "Back to top");
-        toTop.innerHTML = '<i class="fa-solid fa-arrow-up" aria-hidden="true"></i>';
-        toTop.addEventListener("click", function () {
-            window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
-        });
-        document.body.appendChild(toTop);
+/* ---------------------------------------------------------------
+   Reduced motion: fewer and gentler, not nothing.
+   Movement goes; short fades stay so content still arrives smoothly.
+   --------------------------------------------------------------- */
 
-        let ticking = false;
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
 
-        function onScroll() {
-            const max = document.documentElement.scrollHeight - window.innerHeight;
-            const ratio = max > 0 ? window.scrollY / max : 0;
-            progress.style.transform = "scaleX(" + ratio.toFixed(4) + ")";
-            toTop.classList.toggle("is-shown", window.scrollY > 600);
-            ticking = false;
-        }
+    .js-anim [data-reveal],
+    .js-anim .resource-content li { transform: none !important; transition: opacity 200ms ease !important; }
 
-        window.addEventListener("scroll", function () {
-            if (!ticking) {
-                ticking = true;
-                requestAnimationFrame(onScroll);
-            }
-        }, { passive: true });
+    .js-anim .hero-content > *,
+    .js-anim .hero-image,
+    .event-card,
+    .success-card,
+    .success-card .icon,
+    .event-modal:not([hidden]) .event-modal-content { animation: etf-fade 200ms ease both !important; }
 
-        onScroll();
+    .hero-image img { animation: none; }
+    .hero h1 span { animation: none; background-position: 50% center; }
 
-        if (reduceMotion) return;
+    .section-title::after { transition: none; transform: scaleX(1); }
 
-        // -----------------------------------------------------------
-        // 4. Click ripple on buttons (also works on buttons added later)
-        // -----------------------------------------------------------
+    .card, .resource-card, .event-card, .stat,
+    .resource-image img, .product-image img, .featured-event-image img,
+    .social a, .etf-to-top { transform: none !important; }
 
-        const rippleTargets = ".btn, .btn-primary, #joinForm button, #eventRegisterForm button, .event-card button:not([disabled]), .etf-to-top";
 
-        document.addEventListener("pointerdown", function (e) {
-            const btn = e.target.closest(rippleTargets);
-            if (!btn) return;
+    .checkout-bar { transition: opacity 200ms ease; }
+    @starting-style { .checkout-bar:not([hidden]) { transform: none; } }
 
-            const rect = btn.getBoundingClientRect();
-            const size = Math.max(rect.width, rect.height);
-            const ripple = document.createElement("span");
-
-            ripple.className = "etf-ripple";
-            ripple.style.width = ripple.style.height = size + "px";
-            ripple.style.left = (e.clientX - rect.left - size / 2) + "px";
-            ripple.style.top = (e.clientY - rect.top - size / 2) + "px";
-
-            btn.appendChild(ripple);
-            ripple.addEventListener("animationend", function () { ripple.remove(); });
-        });
-
-        // -----------------------------------------------------------
-        // 5. 3D tilt on product cards (mouse only)
-        // -----------------------------------------------------------
-
-        if (finePointer) {
-            document.querySelectorAll("#productCards .card").forEach(function (card) {
-
-                card.setAttribute("data-tilt", "");
-
-                card.addEventListener("pointermove", function (e) {
-                    const r = card.getBoundingClientRect();
-                    const x = (e.clientX - r.left) / r.width - 0.5;
-                    const y = (e.clientY - r.top) / r.height - 0.5;
-                    card.style.setProperty("--ry", (x * 10).toFixed(2) + "deg");
-                    card.style.setProperty("--rx", (y * -10).toFixed(2) + "deg");
-                });
-
-                card.addEventListener("pointerleave", function () {
-                    card.style.removeProperty("--rx");
-                    card.style.removeProperty("--ry");
-                });
-            });
-
-            // -------------------------------------------------------
-            // 6. Hero image follows the mouse slightly (parallax)
-            // -------------------------------------------------------
-
-            const hero = document.querySelector(".hero");
-            const heroImage = document.querySelector(".hero-image");
-
-            if (hero && heroImage) {
-                heroImage.style.transition = "translate .6s cubic-bezier(.22,1,.36,1)";
-
-                hero.addEventListener("pointermove", function (e) {
-                    const r = hero.getBoundingClientRect();
-                    const x = ((e.clientX - r.left) / r.width - 0.5) * 18;
-                    const y = ((e.clientY - r.top) / r.height - 0.5) * 18;
-                    heroImage.style.translate = x.toFixed(1) + "px " + y.toFixed(1) + "px";
-                });
-
-                hero.addEventListener("pointerleave", function () {
-                    heroImage.style.translate = "0 0";
-                });
-            }
-        }
-    });
-})();
+    .etf-progress { display: none; }
+}
