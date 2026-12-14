@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0F1B2D">
 
 <!-- Primary SEO -->
 <title>Empowered Teachers Forum | TeachLead Africa | Teacher Development &amp; Career Opportunities</title>
@@ -28,16 +29,17 @@
 <meta name="twitter:description" content="Professional development, career support, resources and opportunities for teachers and school leaders.">
 <meta name="twitter:image" content="https://empowerteacher.com/images/logo1.png">
 
-<!-- Fonts -->
+<!-- Fonts: Fraunces (headings) + Plus Jakarta Sans (text) -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <!-- Font Awesome -->
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
 
-<!-- Main Stylesheet -->
-<link rel="stylesheet" href="css/styles.css">
+<!-- Homepage design (this page only; other pages keep css/styles.css) -->
+<link rel="stylesheet" href="css/home.css">
+<script src="js/home.js" defer></script>
 
 <!-- Meta Pixel Code -->
 <script>
@@ -63,21 +65,23 @@ src="https://www.facebook.com/tr?id=1065874902632784&ev=PageView&noscript=1"/>
 
 <body>
 
-<header>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- ================= NAVIGATION ================= -->
+
+<header class="topbar" id="topbar">
     <div class="container">
 
         <nav class="site-nav" aria-label="Main">
 
-            <div class="logo">
-                <!-- TODO: export a smaller logo (about 160x160) and point src at it.
-                     width/height stay as the aspect ratio; styles.css sets the shown size. -->
-                <img src="images/logo1.png" width="500" height="500" alt="Empowered Teachers Forum logo">
-
-                <div class="brand-text">
-                    <span>EMPOWERED TEACHERS FORUM</span>
-                    <p class="brand-tagline">An initiative by TeachLead Africa</p>
-                </div>
-            </div>
+            <a href="#" class="logo" aria-label="Empowered Teachers Forum, home">
+                <!-- TODO: export a smaller logo (about 160x160) and point src at it. -->
+                <img src="images/logo1.png" width="44" height="44" alt="">
+                <span class="brand-text">
+                    <span class="brand-name">Empowered Teachers Forum</span>
+                    <span class="brand-tagline">An initiative by TeachLead Africa</span>
+                </span>
+            </a>
 
             <button type="button" class="nav-toggle" id="navToggle"
                     aria-controls="navLinks" aria-expanded="false" aria-label="Open menu">
@@ -85,106 +89,176 @@ src="https://www.facebook.com/tr?id=1065874902632784&ev=PageView&noscript=1"/>
             </button>
 
             <ul id="navLinks">
-                <li><a href="#">Home</a></li>
-                <li><a href="#join">Join Us</a></li>
                 <li><a href="#resources">Resources</a></li>
+                <li><a href="#products">Guides</a></li>
                 <li><a href="#events">Events</a></li>
                 <li><a href="#footer">Contact</a></li>
+                <li class="nav-cta"><a href="#join" class="btn btn-gold btn-sm">Join free</a></li>
             </ul>
 
         </nav>
 
-        <!-- The hero stays inside <header> on purpose: styles.css likely styles it
-             there, and a hero is valid introductory content for a header. -->
-        <section class="hero">
-
-            <div class="hero-content">
-                <h1>
-                    Empowering Educators to Grow Their
-                    <span>Skills, Income &amp; Leadership</span>
-                </h1>
-
-                <h2>
-                    Practical programs and opportunities designed to help teachers and school leaders succeed in and beyond the classroom.
-                </h2>
-
-                <a href="#join" class="btn">Join Us</a>
-            </div>
-
-            <div class="hero-image">
-                <img src="images/hero-image.png" alt="Teachers at an Empowered Teachers Forum session">
-            </div>
-
-        </section>
-
     </div>
 </header>
 
-<main>
+<main id="main">
+
+<!-- ================= HERO ================= -->
+
+<section class="hero">
+
+    <div class="hero-bg" aria-hidden="true">
+        <span class="blob blob-gold"></span>
+        <span class="blob blob-clay"></span>
+        <span class="blob blob-teal"></span>
+    </div>
+
+    <div class="container hero-grid">
+
+        <div class="hero-content">
+
+            <p class="eyebrow hero-step" style="--d:0ms">
+                <span class="dot" aria-hidden="true"></span>
+                Teacher development &middot; Nairobi &amp; beyond
+            </p>
+
+            <h1 class="hero-title hero-step" style="--d:80ms">
+                Grow your
+                <span class="highlight">
+                    skills, income
+                    <svg class="scribble" viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true">
+                        <path d="M3 14 C 60 4, 120 4, 180 10 S 270 16, 297 6" />
+                    </svg>
+                </span>
+                &amp; <em>leadership</em> as an educator.
+            </h1>
+
+            <p class="hero-lead hero-step" style="--d:180ms">
+                Practical programs, free career resources and a community of teachers and school
+                leaders helping each other succeed in and beyond the classroom.
+            </p>
+
+            <div class="hero-actions hero-step" style="--d:280ms">
+                <a href="#join" class="btn btn-gold btn-lg" data-magnetic>
+                    Join the community
+                    <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                </a>
+                <a href="#resources" class="btn btn-ghost btn-lg">
+                    Get free resources
+                </a>
+            </div>
+
+            <ul class="hero-proof hero-step" style="--d:380ms" aria-label="Our impact so far">
+                <li><strong data-count="150" data-suffix="+">150+</strong><span>teachers impacted</span></li>
+                <li><strong data-count="6">6</strong><span>forums held</span></li>
+                <li><strong data-count="5">5</strong><span>strategic partners</span></li>
+            </ul>
+
+        </div>
+
+        <div class="hero-visual hero-step" style="--d:150ms">
+
+            <div class="hero-arch">
+                <img src="images/hero-image.png" alt="Teachers at an Empowered Teachers Forum session" width="560" height="680">
+            </div>
+
+            <div class="float-card float-card-top" aria-hidden="true">
+                <span class="float-icon float-icon-teal"><i class="fa-solid fa-earth-africa"></i></span>
+                <span>
+                    <strong>International teaching</strong>
+                    <small>Career pathways &amp; prep</small>
+                </span>
+            </div>
+
+            <div class="float-card float-card-bottom" aria-hidden="true">
+                <span class="float-icon float-icon-gold"><i class="fa-solid fa-file-arrow-down"></i></span>
+                <span>
+                    <strong>2 free resources</strong>
+                    <small>Checklist + AI CV prompt</small>
+                </span>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ================= TOPICS MARQUEE ================= -->
+
+<div class="marquee" aria-label="What we cover">
+    <div class="marquee-track">
+        <ul>
+            <li>International teaching jobs</li>
+            <li>CV &amp; interview prep</li>
+            <li>School leadership</li>
+            <li>Mentorship</li>
+            <li>Networking forums</li>
+            <li>Corporate to classroom</li>
+            <li>Professional growth</li>
+        </ul>
+        <ul aria-hidden="true">
+            <li>International teaching jobs</li>
+            <li>CV &amp; interview prep</li>
+            <li>School leadership</li>
+            <li>Mentorship</li>
+            <li>Networking forums</li>
+            <li>Corporate to classroom</li>
+            <li>Professional growth</li>
+        </ul>
+    </div>
+</div>
 
 <!-- ================= COMMUNITY HIGHLIGHTS ================= -->
 
-<section class="community-highlights">
+<section class="section highlights">
 
     <div class="container">
 
-        <div class="community-heading">
-
-            <span class="community-eyebrow">OUR EVENTS</span>
-
-            <h2 class="section-title">
-                Real Teachers. Real Connections. Real Growth.
-            </h2>
-
+        <div class="section-head" data-reveal>
+            <p class="eyebrow">Our forums</p>
+            <h2 class="section-title">Real teachers. Real connections. <em>Real growth.</em></h2>
             <p class="section-text">
                 Every Empowered Teachers Forum event brings educators together
                 to network, learn, collaborate and unlock new opportunities.
             </p>
-
         </div>
 
-        <!-- TWO FEATURED EVENTS -->
+        <div class="gallery">
 
-        <div class="events-showcase">
+            <figure class="gallery-item gallery-item-lg" data-reveal style="--d:0ms">
+                <picture>
+                    <source media="(max-width: 768px)" srcset="images/events/kikuyu-800.webp">
+                    <img src="images/events/kikuyu-1200.webp"
+                         alt="Empowered Teachers Academic and Career Forum at University of Nairobi, Kikuyu Campus, 2026"
+                         loading="lazy" decoding="async">
+                </picture>
+                <!-- TODO: add the exact month if you want it, e.g. "March 2026" -->
+                <figcaption>
+                    <span class="tag">2026</span>
+                    Academic and Career Forum, University of Nairobi, Kikuyu Campus
+                </figcaption>
+            </figure>
 
-            <!-- EVENT 1 -->
-            <figure class="featured-event featured-event-left">
-
-                <div class="featured-event-image">
-                    <picture>
-                        <source media="(max-width: 768px)" srcset="images/events/event1-800.webp">
-                        <img src="images/events/event1-1200.webp"
-                             alt="Empowered Teachers Forum event"
-                             loading="lazy" decoding="async">
-                    </picture>
-                </div>
-
-                <!-- TODO: add this event's real name, venue and month/year,
-                     e.g. "Teachers Networking Forum, [venue], [Month Year]" -->
-                <figcaption class="featured-event-caption">
+            <figure class="gallery-item" data-reveal style="--d:90ms">
+                <picture>
+                    <source media="(max-width: 768px)" srcset="images/events/event1-800.webp">
+                    <img src="images/events/event1-1200.webp"
+                         alt="Empowered Teachers Forum event"
+                         loading="lazy" decoding="async">
+                </picture>
+                <!-- TODO: add this event's real name, venue and month/year -->
+                <figcaption>
+                    <span class="tag">Forum</span>
                     Empowered Teachers Forum event
                 </figcaption>
-
             </figure>
 
-            <!-- KIKUYU EVENT -->
-            <figure class="featured-event featured-event-right">
-
-                <div class="featured-event-image">
-                    <picture>
-                        <source media="(max-width: 768px)" srcset="images/events/kikuyu-800.webp">
-                        <img src="images/events/kikuyu-1200.webp"
-                             alt="Empowered Teachers Academic and Career Forum at University of Nairobi, Kikuyu Campus, 2026"
-                             loading="lazy" decoding="async">
-                    </picture>
-                </div>
-
-                <!-- TODO: add the exact month if you want it, e.g. "March 2026" -->
-                <figcaption class="featured-event-caption">
-                    Academic and Career Forum, University of Nairobi, Kikuyu Campus, 2026
-                </figcaption>
-
-            </figure>
+            <div class="gallery-note" data-reveal style="--d:160ms">
+                <i class="fa-solid fa-quote-left" aria-hidden="true"></i>
+                <p>Educators leave every forum with new contacts, clearer goals and a practical next step.</p>
+                <a href="activities.html" class="link-arrow">See our team &amp; activities <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+            </div>
 
         </div>
 
@@ -194,29 +268,30 @@ src="https://www.facebook.com/tr?id=1065874902632784&ev=PageView&noscript=1"/>
 
 <!-- ================= FREE RESOURCES ================= -->
 
-<section id="resources" class="resources">
+<section id="resources" class="section resources">
 
     <div class="container">
 
-        <h2 class="section-title">Start With a Free Resource</h2>
-
-        <p class="section-text">
-            Download our free resources and take the next step toward securing your
-            first international teaching position.
-        </p>
+        <div class="section-head" data-reveal>
+            <p class="eyebrow">Free resources</p>
+            <h2 class="section-title">Start with a free resource</h2>
+            <p class="section-text">
+                Download our free resources and take the next step toward securing your
+                first international teaching position.
+            </p>
+        </div>
 
         <div class="resources-grid">
 
             <!-- Resource 1 -->
-            <article class="resource-card">
+            <article class="resource-card" data-reveal style="--d:0ms">
 
                 <div class="resource-image">
-                    <img src="images/ChecklistFreee.png" alt="International Teacher Readiness Checklist">
+                    <img src="images/ChecklistFreee.png" alt="International Teacher Readiness Checklist" loading="lazy">
+                    <span class="badge badge-free">Free download</span>
                 </div>
 
                 <div class="resource-content">
-
-                    <span class="free-badge">FREE DOWNLOAD</span>
 
                     <h3>International Teacher Readiness Checklist</h3>
 
@@ -225,18 +300,19 @@ src="https://www.facebook.com/tr?id=1065874902632784&ev=PageView&noscript=1"/>
                         teaching jobs with this practical checklist.
                     </p>
 
-                    <ul>
-                        <li>✔ CV readiness</li>
-                        <li>✔ Qualifications checklist</li>
-                        <li>✔ International school requirements</li>
-                        <li>✔ Documents you'll need</li>
-                        <li>✔ Interview preparation score</li>
-                        <li>✔ Personal readiness assessment</li>
+                    <ul class="checklist">
+                        <li><i class="fa-solid fa-check" aria-hidden="true"></i>CV readiness</li>
+                        <li><i class="fa-solid fa-check" aria-hidden="true"></i>Qualifications checklist</li>
+                        <li><i class="fa-solid fa-check" aria-hidden="true"></i>International school requirements</li>
+                        <li><i class="fa-solid fa-check" aria-hidden="true"></i>Documents you'll need</li>
+                        <li><i class="fa-solid fa-check" aria-hidden="true"></i>Interview preparation score</li>
+                        <li><i class="fa-solid fa-check" aria-hidden="true"></i>Personal readiness assessment</li>
                     </ul>
 
-                    <a href="#join" class="btn-primary"
+                    <a href="#join" class="btn btn-ink"
                        onclick="handleFreeResourceClick('free-checklist'); return false;">
-                        Download Free Checklist
+                        <i class="fa-solid fa-download" aria-hidden="true"></i>
+                        Download free checklist
                     </a>
 
                 </div>
@@ -244,36 +320,36 @@ src="https://www.facebook.com/tr?id=1065874902632784&ev=PageView&noscript=1"/>
             </article>
 
             <!-- Resource 2 -->
-            <article class="resource-card reverse">
+            <article class="resource-card" data-reveal style="--d:100ms">
 
-                <div class="resource-image">
-                    <img src="images/aicv.png" alt="AI CV Review Prompt for Teachers">
+                <div class="resource-image resource-image-alt">
+                    <img src="images/aicv.png" alt="AI CV Review Prompt for Teachers" loading="lazy">
+                    <span class="badge badge-free">Free download</span>
                 </div>
 
                 <div class="resource-content">
-
-                    <span class="free-badge">FREE DOWNLOAD</span>
 
                     <h3>AI CV Review Prompt for Teachers</h3>
 
                     <p>
                         Review your teaching CV like an international school
-                        recruiter using our AI prompt and discover how to improve
-                        your chances of getting shortlisted.
+                        recruiter and discover how to improve your chances
+                        of getting shortlisted.
                     </p>
 
-                    <ul>
-                        <li>✔ ATS compatibility score</li>
-                        <li>✔ Recruiter's first impression</li>
-                        <li>✔ Missing keywords &amp; achievements</li>
-                        <li>✔ International school readiness</li>
-                        <li>✔ Priority improvement plan</li>
-                        <li>✔ Interview readiness score</li>
+                    <ul class="checklist">
+                        <li><i class="fa-solid fa-check" aria-hidden="true"></i>ATS compatibility score</li>
+                        <li><i class="fa-solid fa-check" aria-hidden="true"></i>Recruiter's first impression</li>
+                        <li><i class="fa-solid fa-check" aria-hidden="true"></i>Missing keywords &amp; achievements</li>
+                        <li><i class="fa-solid fa-check" aria-hidden="true"></i>International school readiness</li>
+                        <li><i class="fa-solid fa-check" aria-hidden="true"></i>Priority improvement plan</li>
+                        <li><i class="fa-solid fa-check" aria-hidden="true"></i>Interview readiness score</li>
                     </ul>
 
-                    <a href="#join" class="btn-primary"
+                    <a href="#join" class="btn btn-ink"
                        onclick="handleFreeResourceClick('free-ai-cv'); return false;">
-                        Download AI CV Prompt
+                        <i class="fa-solid fa-download" aria-hidden="true"></i>
+                        Download AI CV prompt
                     </a>
 
                 </div>
@@ -288,63 +364,125 @@ src="https://www.facebook.com/tr?id=1065874902632784&ev=PageView&noscript=1"/>
 
 <!-- ================= PRODUCTS ================= -->
 
-<section class="products" id="products">
+<section class="section products" id="products">
 
     <div class="container">
 
-        <h2>Continue Your International Teaching Journey</h2>
+        <div class="section-head" data-reveal>
+            <p class="eyebrow">Guides</p>
+            <h2 class="section-title">Continue your international teaching journey</h2>
+            <p class="section-text">
+                Once you've completed the checklist, go deeper with our practical guides.
+                Select one or both below.
+            </p>
+        </div>
 
-        <p class="section-text">
-            Once you've completed the checklist, continue your preparation using
-            our practical resources. Select one or more below.
-        </p>
+        <div class="products-grid" id="productCards">
 
-        <div class="cards" id="productCards">
+            <div class="product-card" data-offer="handbook" data-reveal style="--d:0ms">
 
-            <div class="card" data-offer="handbook">
-
-                <div class="product-image">
-                    <img src="images/handbook.png" alt="Global Educator's Job Search Handbook cover">
+                <div class="product-cover" data-tilt>
+                    <img src="images/handbook.png" alt="Global Educator's Job Search Handbook cover" loading="lazy">
                 </div>
 
-                <h3>Global Educator's Job Search Handbook</h3>
+                <div class="product-body">
+                    <h3>Global Educator's Job Search Handbook</h3>
 
-                <p>
-                    A complete guide to finding, applying and succeeding in international
-                    school recruitment.
-                </p>
+                    <p>
+                        A complete guide to finding, applying and succeeding in international
+                        school recruitment.
+                    </p>
 
-                <label class="select-toggle">
-                    <input type="checkbox" class="offer-checkbox" value="handbook">
-                    <span>Select — KSh 1,599 / US$12.50</span>
-                </label>
+                    <div class="product-foot">
+                        <p class="price"><strong>KSh 1,599</strong><span>US$12.50</span></p>
+
+                        <label class="select-toggle">
+                            <input type="checkbox" class="offer-checkbox" value="handbook">
+                            <span class="select-ui" aria-hidden="true"><i class="fa-solid fa-check"></i></span>
+                            <span class="select-label">Select</span>
+                        </label>
+                    </div>
+                </div>
 
             </div>
 
-            <div class="card" data-offer="corporate">
+            <div class="product-card" data-offer="corporate" data-reveal style="--d:100ms">
 
-                <div class="product-image">
-                    <img src="images/corporatebook.png" alt="Corporate To Classroom Guide cover">
+                <div class="product-cover product-cover-alt" data-tilt>
+                    <img src="images/corporatebook.png" alt="Corporate To Classroom Guide cover" loading="lazy">
                 </div>
 
-                <h3>Corporate To Classroom Guide</h3>
+                <div class="product-body">
+                    <h3>Corporate To Classroom Guide</h3>
 
-                <p>
-                    Guidance to successful transitions from the Corporate World into Teaching.
-                </p>
+                    <p>
+                        Guidance for a successful move from the corporate world into teaching.
+                    </p>
 
-                <label class="select-toggle">
-                    <input type="checkbox" class="offer-checkbox" value="corporate">
-                    <span>Select — KSh 1,599 / US$12.50</span>
-                </label>
+                    <div class="product-foot">
+                        <p class="price"><strong>KSh 1,599</strong><span>US$12.50</span></p>
+
+                        <label class="select-toggle">
+                            <input type="checkbox" class="offer-checkbox" value="corporate">
+                            <span class="select-ui" aria-hidden="true"><i class="fa-solid fa-check"></i></span>
+                            <span class="select-label">Select</span>
+                        </label>
+                    </div>
+                </div>
 
             </div>
 
         </div>
 
         <div class="checkout-bar" id="checkoutBar" hidden>
-            <span id="checkoutSummary"></span>
-            <button type="button" id="proceedBtn" class="btn-primary">Proceed to Checkout</button>
+            <span class="checkout-icon" aria-hidden="true"><i class="fa-solid fa-bag-shopping"></i></span>
+            <span id="checkoutSummary" aria-live="polite"></span>
+            <button type="button" id="proceedBtn" class="btn btn-gold" data-magnetic>
+                Proceed to checkout
+                <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+            </button>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ================= IMPACT ================= -->
+
+<section id="community" class="section impact">
+
+    <div class="container impact-grid">
+
+        <div class="impact-text" data-reveal>
+            <p class="eyebrow eyebrow-light">Our impact</p>
+            <h2 class="section-title">A growing network of <em>empowered</em> educators</h2>
+            <p class="section-text">
+                Meet the teachers and specialists who run Empowered Teachers Forum,
+                and see our workshops and events in action.
+            </p>
+            <a href="activities.html" class="btn btn-gold" data-magnetic>
+                See our team &amp; activities
+                <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+            </a>
+        </div>
+
+        <div class="stats">
+
+            <div class="stat" data-reveal style="--d:0ms">
+                <span class="stat-number" data-count="6">6</span>
+                <p>Events conducted</p>
+            </div>
+
+            <div class="stat" data-reveal style="--d:80ms">
+                <span class="stat-number" data-count="150" data-suffix="+">150+</span>
+                <p>Teachers impacted</p>
+            </div>
+
+            <div class="stat" data-reveal style="--d:140ms">
+                <span class="stat-number" data-count="5">5</span>
+                <p>Strategic partners</p>
+            </div>
+
         </div>
 
     </div>
@@ -356,97 +494,67 @@ src="https://www.facebook.com/tr?id=1065874902632784&ev=PageView&noscript=1"/>
      and one specific result, e.g. "Now teaching Year 4 at ... in Dubai".
      Fill the commented lines below once the teacher has agreed. -->
 
-<section class="testimonials">
+<section class="section testimonials">
 
     <div class="container">
 
-        <h2 class="section-title">What Teachers Say</h2>
+        <div class="section-head" data-reveal>
+            <p class="eyebrow">Testimonials</p>
+            <h2 class="section-title">What teachers say</h2>
+        </div>
 
-        <div class="cards">
+        <div class="quotes">
 
-            <figure class="card">
-                <div class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</div>
+            <figure class="quote-card" data-reveal style="--d:0ms">
+                <div class="stars" role="img" aria-label="5 out of 5 stars">
+                    <i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i>
+                </div>
                 <blockquote>
                     <p>"Joining Empowered Teachers Forum transformed my confidence and opened doors to international teaching opportunities."</p>
                 </blockquote>
-                <!-- <img class="testimonial-photo" src="images/testimonials/sarah.webp" alt="Sarah M." width="64" height="64" loading="lazy"> -->
                 <figcaption>
-                    <h4>— Sarah M.</h4>
-                    <!-- <p class="testimonial-role">ROLE, SCHOOL, CITY</p> -->
+                    <span class="avatar" aria-hidden="true">SM</span>
+                    <!-- <img class="avatar" src="images/testimonials/sarah.webp" alt="" width="44" height="44" loading="lazy"> -->
+                    <span>
+                        <strong>Sarah M.</strong>
+                        <!-- <small>ROLE, SCHOOL, CITY</small> -->
+                    </span>
                 </figcaption>
             </figure>
 
-            <figure class="card">
-                <div class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</div>
+            <figure class="quote-card quote-card-feature" data-reveal style="--d:80ms">
+                <div class="stars" role="img" aria-label="5 out of 5 stars">
+                    <i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i>
+                </div>
                 <blockquote>
                     <p>"The mentorship and networking events helped me develop leadership skills I now use every day."</p>
                 </blockquote>
-                <!-- <img class="testimonial-photo" src="images/testimonials/daniel.webp" alt="Daniel K." width="64" height="64" loading="lazy"> -->
                 <figcaption>
-                    <h4>— Daniel K.</h4>
-                    <!-- <p class="testimonial-role">ROLE, SCHOOL, CITY</p> -->
+                    <span class="avatar" aria-hidden="true">DK</span>
+                    <!-- <img class="avatar" src="images/testimonials/daniel.webp" alt="" width="44" height="44" loading="lazy"> -->
+                    <span>
+                        <strong>Daniel K.</strong>
+                        <!-- <small>ROLE, SCHOOL, CITY</small> -->
+                    </span>
                 </figcaption>
             </figure>
 
-            <figure class="card">
-                <div class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</div>
+            <figure class="quote-card" data-reveal style="--d:140ms">
+                <div class="stars" role="img" aria-label="5 out of 5 stars">
+                    <i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i>
+                </div>
                 <blockquote>
                     <p>"A supportive community that genuinely invests in teachers' growth and professional success."</p>
                 </blockquote>
-                <!-- <img class="testimonial-photo" src="images/testimonials/faith.webp" alt="Faith N." width="64" height="64" loading="lazy"> -->
                 <figcaption>
-                    <h4>— Faith N.</h4>
-                    <!-- <p class="testimonial-role">ROLE, SCHOOL, CITY</p> -->
+                    <span class="avatar" aria-hidden="true">FN</span>
+                    <!-- <img class="avatar" src="images/testimonials/faith.webp" alt="" width="44" height="44" loading="lazy"> -->
+                    <span>
+                        <strong>Faith N.</strong>
+                        <!-- <small>ROLE, SCHOOL, CITY</small> -->
+                    </span>
                 </figcaption>
             </figure>
-
-        </div>
-
-    </div>
-
-</section>
-
-<!-- ================= MEET THE TEAM TEASER ================= -->
-
-<section class="team-teaser">
-
-    <div class="container">
-
-        <h2 class="section-title">Meet the People Behind the Forum</h2>
-
-        <p class="section-text">
-            See the teachers and specialists who run Empowered Teachers Forum,
-            and a look at our workshops and events in action.
-        </p>
-
-        <a href="activities.html" class="btn-primary">See Our Team &amp; Activities</a>
-
-    </div>
-
-</section>
-
-<!-- ================= STATS ================= -->
-
-<section id="community">
-
-    <div class="container">
-
-        <div class="stats">
-
-            <div class="stat">
-                <h2>6</h2>
-                <p>Events Conducted</p>
-            </div>
-
-            <div class="stat">
-                <h2>150+</h2>
-                <p>Teachers Impacted</p>
-            </div>
-
-            <div class="stat">
-                <h2>5</h2>
-                <p>Strategic Partners</p>
-            </div>
 
         </div>
 
@@ -456,19 +564,25 @@ src="https://www.facebook.com/tr?id=1065874902632784&ev=PageView&noscript=1"/>
 
 <!-- ================= EVENTS ================= -->
 
-<section id="events" class="events">
+<section id="events" class="section events">
 
     <div class="container">
 
-        <h2 class="section-title">Upcoming Events</h2>
-
-        <p class="section-text">
-            Register below to secure your spot. You'll get an instant confirmation,
-            and your access code will be emailed a few days before the event.
-        </p>
+        <div class="section-head section-head-split" data-reveal>
+            <div>
+                <p class="eyebrow">Upcoming events</p>
+                <h2 class="section-title">Save your seat</h2>
+            </div>
+            <p class="section-text">
+                Register below for an instant confirmation. Your access code is
+                emailed a few days before the event.
+            </p>
+        </div>
 
         <div class="events-grid" id="eventsGrid" aria-live="polite">
-            <p>Loading upcoming events...</p>
+            <div class="event-skeleton" aria-hidden="true"></div>
+            <div class="event-skeleton" aria-hidden="true"></div>
+            <p class="sr-only">Loading upcoming events...</p>
         </div>
 
     </div>
@@ -480,19 +594,29 @@ src="https://www.facebook.com/tr?id=1065874902632784&ev=PageView&noscript=1"/>
 
     <div class="event-modal-content" role="dialog" aria-modal="true" aria-labelledby="eventModalTitle">
 
-        <button type="button" class="event-modal-close" id="eventModalClose" aria-label="Close">&times;</button>
+        <button type="button" class="event-modal-close" id="eventModalClose" aria-label="Close">
+            <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+        </button>
 
+        <p class="eyebrow">Event registration</p>
         <h3 id="eventModalTitle">Register</h3>
-        <p id="eventModalDate"></p>
+        <p id="eventModalDate" class="modal-date"></p>
 
-        <form id="eventRegisterForm">
+        <form id="eventRegisterForm" class="stack-form">
 
-            <input type="text" id="eventName" placeholder="Your Name" aria-label="Your name" autocomplete="name" required>
-            <input type="email" id="eventEmail" placeholder="Email Address" aria-label="Email address" autocomplete="email" required>
+            <label class="field">
+                <span>Your name</span>
+                <input type="text" id="eventName" autocomplete="name" required>
+            </label>
 
-            <button type="submit" id="eventSubmitBtn">Register</button>
+            <label class="field">
+                <span>Email address</span>
+                <input type="email" id="eventEmail" autocomplete="email" required>
+            </label>
 
-            <p id="eventFormMessage"></p>
+            <button type="submit" id="eventSubmitBtn" class="btn btn-ink btn-block">Register</button>
+
+            <p id="eventFormMessage" class="form-message" role="status"></p>
 
         </form>
 
@@ -502,31 +626,46 @@ src="https://www.facebook.com/tr?id=1065874902632784&ev=PageView&noscript=1"/>
 
 <!-- ================= JOIN ================= -->
 
-<section id="join" class="community-section">
+<section id="join" class="section join" data-spotlight>
 
-    <div class="container">
+    <div class="container join-grid">
 
-        <div class="community-text">
+        <div class="community-text" data-reveal>
 
-            <h2>Ready to Grow With Us?</h2>
+            <p class="eyebrow eyebrow-light">Join free</p>
+
+            <h2>Ready to grow <em>with us?</em></h2>
 
             <p>
-                Take the first step towards increasing your skills and unlocking new opportunities with our free and premium resources.
+                Take the first step towards increasing your skills and unlocking new
+                opportunities with our free and premium resources.
             </p>
+
+            <ul class="join-perks">
+                <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i>Free career resources</li>
+                <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i>First to hear about forums</li>
+                <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i>A network of educators</li>
+            </ul>
 
         </div>
 
-        <form id="joinForm">
+        <form id="joinForm" class="join-form" data-reveal style="--d:100ms">
 
-            <input type="text" id="name" name="name" placeholder="Your Name"
-                   aria-label="Your name" autocomplete="name" required>
+            <label class="field field-dark">
+                <span>Your name</span>
+                <input type="text" id="name" name="name" autocomplete="name" required>
+            </label>
 
-            <input type="email" id="email" name="email" placeholder="Email Address"
-                   aria-label="Email address" autocomplete="email" required>
+            <label class="field field-dark">
+                <span>Email address</span>
+                <input type="email" id="email" name="email" autocomplete="email" required>
+            </label>
 
-            <button id="submitButton" type="submit">Join the Community</button>
+            <button id="submitButton" type="submit" class="btn btn-gold btn-lg btn-block" data-magnetic>Join the community</button>
 
-            <p id="message"></p>
+            <p id="message" class="form-message" role="status"></p>
+
+            <p class="form-note"><i class="fa-solid fa-lock" aria-hidden="true"></i> We never share your details.</p>
 
         </form>
 
@@ -536,41 +675,37 @@ src="https://www.facebook.com/tr?id=1065874902632784&ev=PageView&noscript=1"/>
 
 <!-- ================= LOCATION ================= -->
 
-<section class="location-section">
+<section class="section location">
 
-    <div class="container">
+    <div class="container location-grid">
 
-        <div class="location-content">
+        <div class="location-text" data-reveal>
+            <p class="eyebrow">Find us</p>
 
-            <div class="location-text">
-                <span class="location-eyebrow">FIND US</span>
+            <h2 class="section-title">Meet us in Nairobi</h2>
 
-                <h2>Meet Us in Nairobi</h2>
+            <p class="section-text">
+                Empowered Teachers Forum brings educators together
+                for networking, professional development and growth.
+            </p>
 
-                <p>
-                    Empowered Teachers Forum brings educators together
-                    for networking, professional development and growth.
-                </p>
+            <p class="address">
+                <span class="address-icon" aria-hidden="true"><i class="fa-solid fa-location-dot"></i></span>
+                Loresho Ridge, Westlands, Nairobi, Kenya
+            </p>
+        </div>
 
-                <p>
-                    <i class="fas fa-location-dot" aria-hidden="true"></i>
-                    Loresho Ridge, Westlands, Nairobi, Kenya
-                </p>
-            </div>
-
-            <div class="location-map">
-                <iframe
-                    title="Map of Loresho Ridge, Westlands, Nairobi"
-                    src="https://www.google.com/maps?q=Loresho%20Ridge%2C%20Westlands%2C%20Nairobi%2C%20Kenya&output=embed"
-                    width="100%"
-                    height="280"
-                    style="border:0;"
-                    allowfullscreen=""
-                    loading="lazy"
-                    referrerpolicy="no-referrer-when-downgrade">
-                </iframe>
-            </div>
-
+        <div class="location-map" data-reveal style="--d:100ms">
+            <iframe
+                title="Map of Loresho Ridge, Westlands, Nairobi"
+                src="https://www.google.com/maps?q=Loresho%20Ridge%2C%20Westlands%2C%20Nairobi%2C%20Kenya&output=embed"
+                width="100%"
+                height="340"
+                style="border:0;"
+                allowfullscreen=""
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
         </div>
 
     </div>
@@ -579,36 +714,60 @@ src="https://www.facebook.com/tr?id=1065874902632784&ev=PageView&noscript=1"/>
 
 </main>
 
-<footer id="footer">
+<!-- ================= FOOTER ================= -->
+
+<footer id="footer" class="footer">
 
     <div class="container">
 
-        <div class="social">
+        <div class="footer-top">
 
-            <a href="https://www.facebook.com/empowerteachersforum" aria-label="Facebook" target="_blank" rel="noopener noreferrer">
-                <i class="fab fa-facebook-f" aria-hidden="true"></i>
-            </a>
+            <div class="footer-brand">
+                <img src="images/logo1.png" width="48" height="48" alt="">
+                <div>
+                    <p class="footer-name">Empowered Teachers Forum</p>
+                    <p class="footer-sub">An initiative by TeachLead Africa</p>
+                </div>
+            </div>
 
-            <a href="https://www.instagram.com/empoweredteacherforum" aria-label="Instagram" target="_blank" rel="noopener noreferrer">
-                <i class="fab fa-instagram" aria-hidden="true"></i>
-            </a>
+            <nav class="footer-links" aria-label="Footer">
+                <a href="#resources">Free resources</a>
+                <a href="#products">Guides</a>
+                <a href="#events">Events</a>
+                <a href="activities.html">Team &amp; activities</a>
+                <a href="#join">Join</a>
+            </nav>
 
-            <a href="https://www.linkedin.com/company/empowerteachersforum" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer">
-                <i class="fab fa-linkedin-in" aria-hidden="true"></i>
-            </a>
+            <div class="social">
+
+                <a href="https://www.facebook.com/empowerteachersforum" aria-label="Facebook" target="_blank" rel="noopener noreferrer">
+                    <i class="fab fa-facebook-f" aria-hidden="true"></i>
+                </a>
+
+                <a href="https://www.instagram.com/empoweredteacherforum" aria-label="Instagram" target="_blank" rel="noopener noreferrer">
+                    <i class="fab fa-instagram" aria-hidden="true"></i>
+                </a>
+
+                <a href="https://www.linkedin.com/company/empowerteachersforum" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer">
+                    <i class="fab fa-linkedin-in" aria-hidden="true"></i>
+                </a>
+
+            </div>
 
         </div>
 
-        <p>
-            © 2026 Empowered Teachers Forum | Operated by
-            <a href="teachlead.html" target="_blank" rel="noopener noreferrer">TeachLead Africa.</a>
-            All Rights Reserved.
-        </p>
+        <div class="footer-bottom">
+            <p>
+                © 2026 Empowered Teachers Forum | Operated by
+                <a href="teachlead.html" target="_blank" rel="noopener noreferrer">TeachLead Africa.</a>
+                All Rights Reserved.
+            </p>
 
-        <p class="website-credit">
-            Website designed &amp; developed by
-            <a href="https://priorityfixa.com" target="_blank" rel="noopener noreferrer">PriorityFixa</a>
-        </p>
+            <p class="website-credit">
+                Website designed &amp; developed by
+                <a href="https://priorityfixa.com" target="_blank" rel="noopener noreferrer">PriorityFixa</a>
+            </p>
+        </div>
 
     </div>
 
@@ -636,6 +795,15 @@ function thankYouUrl(offer) {
     return `thankyounew.html?offer=${encodeURIComponent(offer)}`;
 }
 
+// Form message colours that stay readable on light and dark sections
+const MSG = {
+    errorLight: "#B42318",
+    okLight: "#1E6E64",
+    errorDark: "#FFB4A8",
+    okDark: "#8FE3C9",
+    infoDark: "#F2C14E"
+};
+
 // ===================================================================
 // Mobile menu
 // ===================================================================
@@ -647,6 +815,7 @@ function thankYouUrl(offer) {
 
     function setOpen(open) {
         nav.classList.toggle("nav-open", open);
+        document.body.classList.toggle("menu-open", open);
         toggle.setAttribute("aria-expanded", String(open));
         toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
         toggle.innerHTML = open
@@ -660,6 +829,10 @@ function thankYouUrl(offer) {
     document.querySelectorAll("#navLinks a").forEach((link) => {
         link.addEventListener("click", () => setOpen(false));
     });
+
+    document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && nav.classList.contains("nav-open")) setOpen(false);
+    });
 })();
 
 // ===================================================================
@@ -670,6 +843,14 @@ let currentEvent = null;
 
 function formatEventDate(date) {
     return new Date(date).toLocaleString("en-GB", { dateStyle: "full", timeStyle: "short" });
+}
+
+function eventDateParts(date) {
+    const d = new Date(date);
+    return {
+        day: d.toLocaleString("en-GB", { day: "2-digit" }),
+        month: d.toLocaleString("en-GB", { month: "short" })
+    };
 }
 
 async function loadEvents() {
@@ -684,10 +865,10 @@ async function loadEvents() {
         if (!data.success || !Array.isArray(data.events) || data.events.length === 0) {
             grid.innerHTML = `
                 <div class="events-empty">
-                    <i class="fa-solid fa-calendar-days" aria-hidden="true"></i>
-                    <h3>Our Next Event Is Being Planned</h3>
+                    <span class="events-empty-icon"><i class="fa-solid fa-calendar-days" aria-hidden="true"></i></span>
+                    <h3>Our next event is being planned</h3>
                     <p>Join the community and we'll email you the moment registration opens. Meanwhile, see photos from our past forums above.</p>
-                    <a href="#join" class="btn-primary">Join the Community</a>
+                    <a href="#join" class="btn btn-ink btn-primary">Join the community</a>
                 </div>
             `;
             return;
@@ -703,21 +884,30 @@ async function loadEvents() {
                 : "Free";
 
             const hasEnded = new Date(event.date).getTime() < Date.now();
+            const parts = eventDateParts(event.date);
 
             const card = document.createElement("div");
             card.className = hasEnded ? "event-card event-card-ended" : "event-card";
 
             // Every value from the Worker is escaped before it goes into the HTML.
             card.innerHTML = `
-                <span class="event-date">${escapeHtml(formatEventDate(event.date))}</span>
-                <h3>${escapeHtml(event.title)}</h3>
-                <p>${escapeHtml(event.description)}</p>
-                <div class="event-price">${priceLabel}</div>
-                ${
-                    hasEnded
-                        ? `<button type="button" class="event-ended-btn" disabled>Event Ended</button>`
-                        : `<button type="button" data-id="${escapeHtml(event.id)}">Register</button>`
-                }
+                <div class="event-cal" aria-hidden="true">
+                    <span>${escapeHtml(parts.month)}</span>
+                    <strong>${escapeHtml(parts.day)}</strong>
+                </div>
+                <div class="event-info">
+                    <span class="event-date">${escapeHtml(formatEventDate(event.date))}</span>
+                    <h3>${escapeHtml(event.title)}</h3>
+                    <p>${escapeHtml(event.description)}</p>
+                    <div class="event-foot">
+                        <span class="event-price">${priceLabel}</span>
+                        ${
+                            hasEnded
+                                ? `<button type="button" class="btn btn-sm event-ended-btn" disabled>Event ended</button>`
+                                : `<button type="button" class="btn btn-sm btn-ink" data-id="${escapeHtml(event.id)}">Register</button>`
+                        }
+                    </div>
+                </div>
             `;
 
             if (!hasEnded) {
@@ -730,7 +920,13 @@ async function loadEvents() {
 
     } catch (err) {
         console.error(err);
-        grid.innerHTML = "<p>Unable to load events right now. Please refresh in a moment.</p>";
+        grid.innerHTML = `
+            <div class="events-empty">
+                <span class="events-empty-icon"><i class="fa-solid fa-wifi" aria-hidden="true"></i></span>
+                <h3>Unable to load events right now</h3>
+                <p>Please refresh in a moment.</p>
+            </div>
+        `;
     }
 
 }
@@ -744,14 +940,14 @@ function openEventModal(event) {
     currentEvent = event;
 
     // textContent is always safe: it never runs HTML
-    document.getElementById("eventModalTitle").textContent = `Register: ${event.title}`;
+    document.getElementById("eventModalTitle").textContent = event.title;
     document.getElementById("eventModalDate").textContent = formatEventDate(event.date);
 
     document.getElementById("eventFormMessage").textContent = "";
     document.getElementById("eventRegisterForm").reset();
 
     // The modal is shared by every event card, so reset the submit button
-    // or a previous "Registered ✓" state carries over to the next event.
+    // or a previous "Registered" state carries over to the next event.
     const submitBtn = document.getElementById("eventSubmitBtn");
     submitBtn.disabled = false;
     submitBtn.textContent = "Register";
@@ -802,7 +998,7 @@ document.getElementById("eventRegisterForm").addEventListener("submit", async (e
 
         if (!data.success) {
             message.textContent = data.error || "Something went wrong. Please try again.";
-            message.style.color = "red";
+            message.style.color = MSG.errorLight;
             submitBtn.disabled = false;
             submitBtn.textContent = "Register";
             return;
@@ -810,7 +1006,7 @@ document.getElementById("eventRegisterForm").addEventListener("submit", async (e
 
         if (data.free) {
             // Free event: confirmed immediately
-            message.style.color = "green";
+            message.style.color = MSG.okLight;
             message.textContent = "You're registered! Check your email for confirmation.";
             submitBtn.textContent = "Registered ✓";
         } else {
@@ -821,7 +1017,7 @@ document.getElementById("eventRegisterForm").addEventListener("submit", async (e
     } catch (err) {
         console.error(err);
         message.textContent = "Unable to connect. Please check your internet connection.";
-        message.style.color = "red";
+        message.style.color = MSG.errorLight;
         submitBtn.disabled = false;
         submitBtn.textContent = "Register";
     }
@@ -887,6 +1083,11 @@ function updateCheckoutBar() {
     const summary = document.getElementById("checkoutSummary");
 
     if (!bar) return;
+
+    // Selected cards get a visible "selected" state, not just a ticked box
+    document.querySelectorAll(".product-card").forEach((card) => {
+        card.classList.toggle("is-selected", selected.includes(card.dataset.offer));
+    });
 
     if (selected.length === 0) {
         bar.hidden = true;
@@ -973,13 +1174,17 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // The saved name is escaped so it can never inject HTML
     joinContainer.innerHTML = `
-        <div class="community-text">
-            <h2>Welcome back, ${escapeHtml(savedName)}! 👋</h2>
+        <div class="community-text community-text-welcome">
+            <p class="eyebrow eyebrow-light">Welcome back</p>
+            <h2>Good to see you, <em>${escapeHtml(savedName)}</em></h2>
             <p>
                 You're already part of the Empowered Teachers Forum.
                 Browse our free resources above, or check out our upcoming events.
             </p>
-            <a href="#resources" class="btn-primary">Browse Free Resources</a>
+            <div class="welcome-actions">
+                <a href="#resources" class="btn btn-gold btn-primary">Browse free resources</a>
+                <a href="#events" class="btn btn-ghost-light">Upcoming events</a>
+            </div>
         </div>
     `;
 });
@@ -1002,7 +1207,7 @@ document.addEventListener("DOMContentLoaded", () => {
         submitBtn.textContent = "Joining...";
 
         message.textContent = "Sending your details...";
-        message.style.color = "#D4AF37";
+        message.style.color = MSG.infoDark;
 
         const offer = localStorage.getItem("selectedOffer") || "community";
         const name = document.getElementById("name").value.trim();
@@ -1036,14 +1241,14 @@ document.addEventListener("DOMContentLoaded", () => {
 
             form.innerHTML = `
                 <div class="success-card">
-                    <div class="icon">🎉</div>
+                    <span class="success-icon"><i class="fa-solid fa-check" aria-hidden="true"></i></span>
                     <h2>Welcome!</h2>
                     <p>
                         You're now part of the
                         <strong>Empowered Teachers Forum.</strong>
-                        <br><br>
+                    </p>
+                    <p class="success-next">
                         ${goToCheckout ? "Taking you to checkout..." : "Preparing your resource..."}
-                        <br>
                         <a href="${nextUrl}">Continue now</a>
                     </p>
                 </div>
@@ -1059,10 +1264,10 @@ document.addEventListener("DOMContentLoaded", () => {
             console.error(error);
 
             message.textContent = "Unable to connect. Please check your internet connection and try again.";
-            message.style.color = "red";
+            message.style.color = MSG.errorDark;
 
             submitBtn.disabled = false;
-            submitBtn.textContent = "Join the Community";
+            submitBtn.textContent = "Join the community";
         }
 
     });
