@@ -2,142 +2,271 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
 <title>Your Resource is Ready | Empowered Teachers Forum</title>
+<link rel="icon" href="/images/logo1.png">
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
 <style>
-*{
-margin:0;
-padding:0;
-box-sizing:border-box;
+/* Same tokens as css/home.css, so this page matches the homepage */
+:root {
+    --ink: #0F1B2D; --ink-2: #18294A;
+    --paper: #FBF8F3; --sand: #F4EDE2; --white: #FFFFFF; --line: #E6DDCF;
+    --gold: #E9AE2E; --gold-soft: #F7DA92; --gold-ink: #8A5A00;
+    --teal: #1E6E64; --teal-soft: #D3EBE5;
+    --text: #0F1B2D; --text-2: #4A5568;
+    --error: #B42318; --error-soft: #FDECEA;
+    --font-display: "Fraunces", Georgia, serif;
+    --font-body: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --shadow-2: 0 10px 30px -10px rgba(15, 27, 45, .22);
+    --shadow-3: 0 30px 60px -20px rgba(15, 27, 45, .35);
+    --ease-out: cubic-bezier(.23, 1, .32, 1);
 }
-body{
-font-family:Montserrat,sans-serif;
-background:#f7f9f8;
-color:#1d2a26;
-display:flex;
-justify-content:center;
-align-items:center;
-min-height:100vh;
-padding:30px;
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    font-family: var(--font-body);
+    line-height: 1.6;
+    color: var(--text);
+    background:
+        radial-gradient(55rem 28rem at 50% -10%, rgba(233, 174, 46, .20), transparent 65%),
+        radial-gradient(40rem 26rem at 0% 100%, rgba(30, 110, 100, .10), transparent 60%),
+        var(--paper);
+    -webkit-font-smoothing: antialiased;
 }
-.card{
-background:#fff;
-max-width:760px;
-width:100%;
-border-radius:20px;
-padding:50px;
-text-align:center;
-box-shadow:0 15px 45px rgba(0,0,0,.08);
+
+h1, h2 { font-family: var(--font-display); font-weight: 600; line-height: 1.12; letter-spacing: -.02em; margin: 0; text-wrap: balance; }
+img { max-width: 100%; display: block; }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+
+/* ---------- Top bar ---------- */
+.topbar {
+    width: 100%; max-width: 980px; margin: 0 auto;
+    padding: 1.25rem 1.25rem 0;
+    display: flex; align-items: center; justify-content: space-between; gap: 1rem;
 }
-.icon{
-font-size:70px;
-margin-bottom:20px;
+.logo { display: flex; align-items: center; gap: .75rem; text-decoration: none; color: var(--ink); }
+.logo img { width: 40px; height: 40px; border-radius: 50%; }
+.logo-name { font-family: var(--font-display); font-weight: 600; font-size: 1.05rem; line-height: 1.1; }
+.logo-sub { display: block; font-size: .75rem; color: var(--text-2); font-family: var(--font-body); font-weight: 500; }
+.home-link {
+    display: inline-flex; align-items: center; gap: .5rem;
+    font-size: .875rem; font-weight: 600; color: var(--text-2); text-decoration: none;
+    padding: .5rem .75rem; border-radius: 999px;
+    transition: background-color 200ms ease, color 200ms ease;
 }
-h1{
-color:#0F5B4C;
-margin-bottom:15px;
+
+/* ---------- Main ---------- */
+main {
+    flex: 1;
+    width: 100%; max-width: 760px; margin: 0 auto;
+    padding: 2.5rem 1.25rem 4rem;
+    text-align: center;
 }
-.subtitle{
-font-size:18px;
-line-height:1.7;
-margin-bottom:35px;
+
+.badge {
+    width: 76px; height: 76px; margin: 0 auto 1.5rem;
+    border-radius: 50%;
+    display: grid; place-items: center;
+    background: var(--teal); color: var(--white); font-size: 1.9rem;
+    box-shadow: 0 0 0 10px var(--teal-soft), var(--shadow-2);
+    animation: pop 600ms var(--ease-out) both;
 }
-.resource{
-background:#f3f7f6;
-padding:30px;
-border-radius:15px;
-margin:30px 0;
+
+.eyebrow {
+    display: block;
+    font-size: .75rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
+    color: var(--gold-ink); margin-bottom: .75rem;
 }
-.resource img{
-width:180px;
-border-radius:10px;
-margin-bottom:20px;
+
+h1 { font-size: clamp(2.25rem, 1.6rem + 3vw, 3.5rem); }
+h1 em { font-style: italic; color: var(--teal); }
+
+.subtitle { font-size: 1.0625rem; color: var(--text-2); max-width: 32rem; margin: 1rem auto 0; }
+
+/* Resource card */
+.resource {
+    margin: 2.5rem auto 0;
+    display: grid;
+    gap: 1.5rem;
+    align-items: center;
+    text-align: left;
+    padding: 1.5rem;
+    border-radius: 32px;
+    background: var(--white);
+    border: 1.5px solid var(--line);
+    box-shadow: var(--shadow-3);
+    animation: rise 650ms 120ms var(--ease-out) both;
 }
-.resource h2{
-margin-bottom:10px;
+
+.resource-art {
+    border-radius: 24px;
+    background: linear-gradient(150deg, var(--teal-soft), #BFE0D8);
+    aspect-ratio: 4 / 3;
+    position: relative;
+    overflow: hidden;
 }
-.resource p{
-margin-bottom:25px;
-line-height:1.7;
+.resource-art img {
+    position: absolute; inset: 1.25rem;
+    width: calc(100% - 2.5rem); height: calc(100% - 2.5rem);
+    object-fit: contain;
+    filter: drop-shadow(0 16px 20px rgba(15, 27, 45, .28));
 }
-.btn{
-display:inline-block;
-padding:16px 32px;
-background:#0F5B4C;
-color:#fff;
-text-decoration:none;
-border-radius:10px;
-font-weight:700;
-transition:.3s;
+
+.tag {
+    display: inline-flex; align-items: center; gap: .375rem;
+    font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+    color: var(--teal); background: var(--teal-soft);
+    padding: .3rem .75rem; border-radius: 999px; margin-bottom: .75rem;
 }
-.btn:hover{
-background:#0b463b;
+.resource h2 { font-size: clamp(1.35rem, 1.15rem + .8vw, 1.75rem); }
+.resource p { color: var(--text-2); margin: .5rem 0 1.25rem; }
+
+.btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: .625rem;
+    min-height: 54px; padding: .875rem 1.75rem;
+    border-radius: 999px; border: 0;
+    font: inherit; font-weight: 700; font-size: 1rem;
+    text-decoration: none; cursor: pointer;
+    transition: transform 160ms var(--ease-out), background-color 200ms ease, box-shadow 200ms ease, color 200ms ease;
 }
-.btn.disabled{
-background:#9aa9a4;
-pointer-events:none;
+.btn:active { transform: scale(.97); }
+.btn-gold { background: var(--gold); color: var(--ink); box-shadow: 0 10px 24px -10px rgba(233, 174, 46, .9); }
+.btn-ghost { background: transparent; color: var(--ink); border: 1.5px solid var(--line); }
+.btn.disabled { background: #D8D2C6; color: #5F6672; box-shadow: none; pointer-events: none; }
+
+.redirect-note { font-size: .875rem; color: var(--text-2); margin: .875rem 0 0 !important; min-height: 1.4em; }
+.redirect-note.is-error {
+    display: flex; gap: .5rem; align-items: flex-start;
+    padding: .75rem 1rem; border-radius: 14px;
+    background: var(--error-soft); color: var(--error); font-weight: 500;
 }
-.redirect-note{
-margin-top:16px;
-margin-bottom:0 !important;
-font-size:13px;
-color:#888;
+
+/* Next steps */
+.next {
+    margin-top: 2.5rem;
+    display: grid; gap: .75rem;
+    animation: rise 650ms 220ms var(--ease-out) both;
 }
-.footer{
-margin-top:40px;
-font-size:14px;
-color:#666;
+.next h3 { font-family: var(--font-display); font-weight: 600; font-size: 1.25rem; margin: 0 0 .25rem; }
+.next-links { display: flex; flex-wrap: wrap; justify-content: center; gap: .75rem; }
+
+footer {
+    text-align: center; font-size: .875rem; color: var(--text-2);
+    padding: 1.5rem 1.25rem 2rem;
+}
+footer a { color: var(--ink); font-weight: 600; }
+
+@keyframes pop { from { opacity: 0; transform: scale(.7); } }
+@keyframes rise { from { opacity: 0; transform: translateY(18px); } }
+
+@media (min-width: 680px) {
+    main { padding-top: 3.5rem; }
+    .resource { grid-template-columns: 240px 1fr; padding: 1.75rem; gap: 2rem; }
+}
+
+@media (max-width: 420px) {
+    .home-link span { display: none; }
+    .resource .btn { width: 100%; }
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .home-link:hover { background: var(--sand); color: var(--ink); }
+    .btn-gold:hover { background: #F0BC45; box-shadow: 0 14px 28px -10px rgba(233, 174, 46, 1); }
+    .btn-ghost:hover { border-color: var(--ink); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .badge, .resource, .next { animation: fade 300ms ease both; }
+    .btn:active { transform: none; }
+    @keyframes fade { from { opacity: 0; } }
 }
 </style>
 </head>
+
 <body>
-<div class="card">
-<div class="icon">🎉</div>
-<h1>You're In!</h1>
-<p class="subtitle" id="subtitle">
-Thank you for joining the Empowered Teachers Forum.
-Your free resource is ready.
-</p>
-<div class="resource">
-<img id="resourceImage" src="/images/logo1.png" alt="Free Resource">
-<h2 id="resourceTitle"></h2>
-<p id="resourceDescription"></p>
-<!-- No "download" attribute here: it is added by the script only for real PDF files. -->
-<a id="downloadButton" class="btn" href="/#resources">Download Resource</a>
-<p class="redirect-note" id="redirectNote"></p>
-</div>
-<div class="footer">
-Follow Empowered Teachers Forum for more career tips and international teaching opportunities.
-</div>
-</div>
+
+<header class="topbar">
+    <a class="logo" href="/" aria-label="Empowered Teachers Forum, home">
+        <img src="/images/logo1.png" width="40" height="40" alt="">
+        <span class="logo-name">Empowered Teachers Forum
+            <span class="logo-sub">An initiative by TeachLead Africa</span>
+        </span>
+    </a>
+    <a class="home-link" href="/"><i class="fa-solid fa-house" aria-hidden="true"></i><span>Home</span></a>
+</header>
+
+<main>
+    <div class="badge" aria-hidden="true"><i class="fa-solid fa-check"></i></div>
+
+    <span class="eyebrow">Welcome aboard</span>
+    <h1>You're <em>in</em>!</h1>
+    <p class="subtitle" id="subtitle">Thank you for joining the Empowered Teachers Forum. Your free resource is ready.</p>
+
+    <section class="resource" aria-labelledby="resourceTitle">
+        <div class="resource-art">
+            <img id="resourceImage" src="/images/logo1.png" alt="">
+        </div>
+        <div>
+            <span class="tag" id="resourceTag"><i class="fa-solid fa-gift" aria-hidden="true"></i> Free resource</span>
+            <h2 id="resourceTitle"></h2>
+            <p id="resourceDescription"></p>
+            <!-- No "download" attribute here: the script adds it only for real PDF files. -->
+            <a id="downloadButton" class="btn btn-gold" href="/#resources">
+                <i class="fa-solid fa-download" aria-hidden="true"></i>
+                <span id="downloadLabel">Download resource</span>
+            </a>
+            <p class="redirect-note" id="redirectNote" role="status"></p>
+        </div>
+    </section>
+
+    <section class="next">
+        <h3>Keep going</h3>
+        <div class="next-links">
+            <a class="btn btn-ghost" href="/#products"><i class="fa-solid fa-book-open" aria-hidden="true"></i> Browse our guides</a>
+            <a class="btn btn-ghost" href="/#events"><i class="fa-regular fa-calendar" aria-hidden="true"></i> Upcoming events</a>
+        </div>
+    </section>
+</main>
+
+<footer>
+    Follow Empowered Teachers Forum for career tips and international teaching opportunities.
+    <br>Questions? <a href="mailto:support@empowerteacher.com">support@empowerteacher.com</a>
+</footer>
+
 <script>
 // "file" is the PDF to download. A resource with no file (the community
 // fallback) gets a normal link instead of a download button.
-// The address of your Cloudflare Worker (the one that handles payments and
-// downloads), with no trailing slash. Example: "https://etf-api.yourname.workers.dev"
-const WORKER_URL = "https://YOUR-WORKER-URL";
-
+// The PDFs are served straight from the site's /downloads folder.
 const resources = {
-  "free-checklist": {
-    title: "International Teacher Readiness Checklist",
-    description: "Assess whether you're ready to apply for international teaching opportunities.",
-    image: "/images/ChecklistFreee.png",
-    file: WORKER_URL + "/free-download?offer=free-checklist"
-  },
-  "free-ai-cv": {
-    title: "AI CV Review Prompt",
-    description: "Review your CV like an international school recruiter using AI.",
-    image: "/images/aicv.png",
-    file: WORKER_URL + "/free-download?offer=free-ai-cv"
-  },
-  "community": {
-    title: "Welcome to the Community",
-    description: "Explore our growing collection of free resources designed for teachers.",
-    image: "/images/logo1.png",
-    file: null
-  }
+    "free-checklist": {
+        title: "International Teacher Readiness Checklist",
+        description: "Assess whether you're ready to apply for international teaching opportunities.",
+        image: "/images/ChecklistFreee.png",
+        file: "/downloads/ReadinessChecklist.pdf"
+    },
+    "free-ai-cv": {
+        title: "AI CV Review Prompt",
+        description: "Review your CV like an international school recruiter using AI.",
+        image: "/images/aicv.png",
+        file: "/downloads/AICVReview.pdf"
+    },
+    "community": {
+        title: "Welcome to the community",
+        description: "Explore our growing collection of free resources designed for teachers.",
+        image: "/images/logo1.png",
+        file: null
+    }
 };
 
 const params = new URLSearchParams(window.location.search);
@@ -146,49 +275,61 @@ const offer = Object.prototype.hasOwnProperty.call(resources, offerKey) ? offerK
 const resource = resources[offer];
 
 const button = document.getElementById("downloadButton");
+const label = document.getElementById("downloadLabel");
 const note = document.getElementById("redirectNote");
 
 document.getElementById("resourceTitle").textContent = resource.title;
 document.getElementById("resourceDescription").textContent = resource.description;
-document.getElementById("resourceImage").src = resource.image;
+const image = document.getElementById("resourceImage");
+image.src = resource.image;
+image.alt = resource.file ? `${resource.title} preview` : "";
+
+function showUnavailable() {
+    button.removeAttribute("download");
+    button.removeAttribute("href");
+    button.classList.add("disabled");
+    button.setAttribute("aria-disabled", "true");
+    label.textContent = "Download unavailable";
+    note.classList.add("is-error");
+    note.innerHTML = '<i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i><span>This resource is temporarily unavailable. Email <a href="mailto:support@empowerteacher.com">support@empowerteacher.com</a> and we\'ll send it to you.</span>';
+}
 
 if (!resource.file) {
 
-  // Community / unknown offer: nothing to download, so never use the
-  // "download" attribute (with href="#" it saves this HTML page itself).
-  document.getElementById("subtitle").textContent =
-    "Thank you for joining the Empowered Teachers Forum.";
-  button.textContent = "Explore Free Resources";
-  button.href = "/#resources";
+    // Community / unknown offer: nothing to download, so never use the
+    // "download" attribute (it would save this HTML page itself).
+    document.getElementById("subtitle").textContent =
+        "Thank you for joining the Empowered Teachers Forum.";
+    document.getElementById("resourceTag").innerHTML =
+        '<i class="fa-solid fa-users" aria-hidden="true"></i> Community';
+    label.textContent = "Explore free resources";
+    button.querySelector("i").className = "fa-solid fa-arrow-right";
+    button.href = "/#resources";
 
 } else {
 
-  button.href = resource.file;
-  button.setAttribute("download", "");
+    button.href = resource.file;
+    button.setAttribute("download", "");
 
-  // Safety net: make sure the file really is a PDF before the visitor clicks.
-  // If the path is wrong the server may return a web page, which would
-  // otherwise be saved with a .pdf name.
-  fetch(resource.file, { method: "HEAD" })
-    .then((res) => {
-      const type = res.headers.get("content-type") || "";
-      if (!res.ok || !type.includes("pdf")) {
-        console.error("Resource is not a PDF:", resource.file, res.status, type);
-        button.removeAttribute("download");
-        button.classList.add("disabled");
-        button.removeAttribute("href");
-        note.textContent = "This resource is temporarily unavailable. Please contact us and we'll send it to you.";
-      }
-    })
-    .catch(() => { /* network hiccup: leave the button working */ });
+    // Safety net: make sure the file really is a PDF before the visitor
+    // clicks. If the path is wrong the server may return a web page, which
+    // would otherwise be saved with a .pdf name.
+    fetch(resource.file, { method: "HEAD" })
+        .then((res) => {
+            const type = res.headers.get("content-type") || "";
+            if (!res.ok || !type.includes("pdf")) {
+                console.error("Resource is not a PDF:", resource.file, res.status, type);
+                showUnavailable();
+            }
+        })
+        .catch(() => { /* network hiccup: leave the button working */ });
 
-  // After the download starts, send the visitor back to the resources section.
-  button.addEventListener("click", () => {
-    note.textContent = "Taking you back to more resources...";
-    setTimeout(() => {
-      window.location.href = "/#resources";
-    }, 1200);
-  });
+    // After the download starts, send the visitor back to the resources section.
+    button.addEventListener("click", () => {
+        label.textContent = "Downloading…";
+        note.textContent = "Taking you back to more resources…";
+        setTimeout(() => { window.location.href = "/#resources"; }, 1500);
+    });
 }
 </script>
 </body>
