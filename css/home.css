@@ -666,6 +666,9 @@ body.menu-open .topbar {
 
 .gallery-item img { transition: transform 700ms var(--ease-out); }
 
+/* Portrait photo: keep the speaker's face in frame on wide crops */
+.gallery-item-lg img { object-position: 50% 22%; }
+
 .gallery-item figcaption {
     position: absolute;
     inset: auto 0 0 0;
@@ -1614,6 +1617,8 @@ body:has(.checkout-bar:not([hidden])) .to-top { bottom: 5.5rem; }
         grid-template-rows: auto auto;
     }
     .gallery-item-lg { grid-column: auto; grid-row: 1 / span 2; aspect-ratio: auto; min-height: 520px; }
+    /* Fill the tile without letting a tall photo stretch the row */
+    .gallery-item-lg picture { position: absolute; inset: 0; }
     .gallery-note { padding: var(--s-7) var(--s-6); }
 
     .resource-card { grid-template-columns: .9fr 1.1fr; }
