@@ -41,26 +41,8 @@
 <link rel="stylesheet" href="css/home.css">
 <script src="js/home.js" defer></script>
 
-<!-- Meta Pixel Code -->
-<script>
-!function(f,b,e,v,n,t,s)
-{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-n.queue=[];t=b.createElement(e);t.async=!0;
-t.src=v;s=b.getElementsByTagName(e)[0];
-s.parentNode.insertBefore(t,s)
-}(window, document,'script',
-'https://connect.facebook.net/en_US/fbevents.js');
-
-fbq('init', '1065874902632784');
-fbq('track', 'PageView');
-</script>
-<noscript>
-<img height="1" width="1" style="display:none"
-src="https://www.facebook.com/tr?id=1065874902632784&ev=PageView&noscript=1"/>
-</noscript>
-<!-- End Meta Pixel Code -->
+<!-- Meta Pixel: loads only after the visitor accepts (js/consent.js) -->
+<script src="/js/consent.js" data-pixel="1065874902632784" defer></script>
 </head>
 
 <body>
@@ -618,6 +600,8 @@ src="https://www.facebook.com/tr?id=1065874902632784&ev=PageView&noscript=1"/>
 
             <p id="eventFormMessage" class="form-message" role="status"></p>
 
+            <p style="font-size:.8125rem">We use your details to register you and send event information. <a href="/privacy.html" style="text-decoration:underline">Privacy policy</a></p>
+
         </form>
 
     </div>
@@ -665,7 +649,7 @@ src="https://www.facebook.com/tr?id=1065874902632784&ev=PageView&noscript=1"/>
 
             <p id="message" class="form-message" role="status"></p>
 
-            <p class="form-note"><i class="fa-solid fa-lock" aria-hidden="true"></i> We never share your details.</p>
+            <p class="form-note"><i class="fa-solid fa-lock" aria-hidden="true"></i> We'll email you resources, career tips and event invitations. Unsubscribe any time. <a href="/privacy.html" style="color:inherit;text-decoration:underline">Privacy policy</a></p>
 
         </form>
 
@@ -755,6 +739,13 @@ src="https://www.facebook.com/tr?id=1065874902632784&ev=PageView&noscript=1"/>
             </div>
 
         </div>
+
+        <p style="margin-bottom:.5rem">
+            <a href="/privacy.html" style="color:inherit">Privacy</a> &middot;
+            <a href="/terms.html" style="color:inherit">Terms</a> &middot;
+            <a href="/refundpolicy.html" style="color:inherit">Refunds</a> &middot;
+            <a href="/privacy.html#cookies" data-cookie-choices style="color:inherit">Cookie choices</a>
+        </p>
 
         <div class="footer-bottom">
             <p>
