@@ -7,203 +7,54 @@
 <title>Your Resource is Ready | Empowered Teachers Forum</title>
 <link rel="icon" href="/images/logo1.png">
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
 
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/oneui.css">
 <style>
-/* Same tokens as css/home.css, so this page matches the homepage */
-:root {
-    --ink: #0F1B2D; --ink-2: #18294A;
-    --paper: #FBF8F3; --sand: #F4EDE2; --white: #FFFFFF; --line: #E6DDCF;
-    --gold: #E9AE2E; --gold-soft: #F7DA92; --gold-ink: #8A5A00;
-    --teal: #1E6E64; --teal-soft: #D3EBE5;
-    --text: #0F1B2D; --text-2: #4A5568;
-    --error: #B42318; --error-soft: #FDECEA;
-    --font-display: "Fraunces", Georgia, serif;
-    --font-body: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-    --shadow-2: 0 10px 30px -10px rgba(15, 27, 45, .22);
-    --shadow-3: 0 30px 60px -20px rgba(15, 27, 45, .35);
-    --ease-out: cubic-bezier(.23, 1, .32, 1);
-}
-
-*, *::before, *::after { box-sizing: border-box; }
-
-body {
-    margin: 0;
-    min-height: 100dvh;
-    display: flex;
-    flex-direction: column;
-    font-family: var(--font-body);
-    line-height: 1.6;
-    color: var(--text);
-    background:
-        radial-gradient(55rem 28rem at 50% -10%, rgba(233, 174, 46, .20), transparent 65%),
-        radial-gradient(40rem 26rem at 0% 100%, rgba(30, 110, 100, .10), transparent 60%),
-        var(--paper);
-    -webkit-font-smoothing: antialiased;
-}
-
-h1, h2 { font-family: var(--font-display); font-weight: 600; line-height: 1.12; letter-spacing: -.02em; margin: 0; text-wrap: balance; }
-img { max-width: 100%; display: block; }
-:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
-
-/* ---------- Top bar ---------- */
-.topbar {
-    width: 100%; max-width: 980px; margin: 0 auto;
-    padding: 1.25rem 1.25rem 0;
-    display: flex; align-items: center; justify-content: space-between; gap: 1rem;
-}
-.logo { display: flex; align-items: center; gap: .75rem; text-decoration: none; color: var(--ink); }
-.logo img { width: 40px; height: 40px; border-radius: 50%; }
-.logo-name { font-family: var(--font-display); font-weight: 600; font-size: 1.05rem; line-height: 1.1; }
-.logo-sub { display: block; font-size: .75rem; color: var(--text-2); font-family: var(--font-body); font-weight: 500; }
-.home-link {
-    display: inline-flex; align-items: center; gap: .5rem;
-    font-size: .875rem; font-weight: 600; color: var(--text-2); text-decoration: none;
-    padding: .5rem .75rem; border-radius: 999px;
-    transition: background-color 200ms ease, color 200ms ease;
-}
-
-/* ---------- Main ---------- */
-main {
-    flex: 1;
-    width: 100%; max-width: 760px; margin: 0 auto;
-    padding: 2.5rem 1.25rem 4rem;
-    text-align: center;
-}
-
-.badge {
-    width: 76px; height: 76px; margin: 0 auto 1.5rem;
-    border-radius: 50%;
-    display: grid; place-items: center;
-    background: var(--teal); color: var(--white); font-size: 1.9rem;
-    box-shadow: 0 0 0 10px var(--teal-soft), var(--shadow-2);
-    animation: pop 600ms var(--ease-out) both;
-}
-
-.eyebrow {
-    display: block;
-    font-size: .75rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
-    color: var(--gold-ink); margin-bottom: .75rem;
-}
-
-h1 { font-size: clamp(2.25rem, 1.6rem + 3vw, 3.5rem); }
-h1 em { font-style: italic; color: var(--teal); }
-
-.subtitle { font-size: 1.0625rem; color: var(--text-2); max-width: 32rem; margin: 1rem auto 0; }
-
-/* Resource card */
-.resource {
-    margin: 2.5rem auto 0;
-    display: grid;
-    gap: 1.5rem;
-    align-items: center;
-    text-align: left;
-    padding: 1.5rem;
-    border-radius: 32px;
-    background: var(--white);
-    border: 1.5px solid var(--line);
-    box-shadow: var(--shadow-3);
-    animation: rise 650ms 120ms var(--ease-out) both;
-}
-
-.resource-art {
-    border-radius: 24px;
-    background: linear-gradient(150deg, var(--teal-soft), #BFE0D8);
-    aspect-ratio: 4 / 3;
-    position: relative;
-    overflow: hidden;
-}
-.resource-art img {
-    position: absolute; inset: 1.25rem;
-    width: calc(100% - 2.5rem); height: calc(100% - 2.5rem);
-    object-fit: contain;
-    filter: drop-shadow(0 16px 20px rgba(15, 27, 45, .28));
-}
-
-.tag {
-    display: inline-flex; align-items: center; gap: .375rem;
-    font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
-    color: var(--teal); background: var(--teal-soft);
-    padding: .3rem .75rem; border-radius: 999px; margin-bottom: .75rem;
-}
-.resource h2 { font-size: clamp(1.35rem, 1.15rem + .8vw, 1.75rem); }
-.resource p { color: var(--text-2); margin: .5rem 0 1.25rem; }
-
-.btn {
-    display: inline-flex; align-items: center; justify-content: center; gap: .625rem;
-    min-height: 54px; padding: .875rem 1.75rem;
-    border-radius: 999px; border: 0;
-    font: inherit; font-weight: 700; font-size: 1rem;
-    text-decoration: none; cursor: pointer;
-    transition: transform 160ms var(--ease-out), background-color 200ms ease, box-shadow 200ms ease, color 200ms ease;
-}
-.btn:active { transform: scale(.97); }
-.btn-gold { background: var(--gold); color: var(--ink); box-shadow: 0 10px 24px -10px rgba(233, 174, 46, .9); }
-.btn-ghost { background: transparent; color: var(--ink); border: 1.5px solid var(--line); }
-.btn.disabled { background: #D8D2C6; color: #5F6672; box-shadow: none; pointer-events: none; }
-
-.redirect-note { font-size: .875rem; color: var(--text-2); margin: .875rem 0 0 !important; min-height: 1.4em; }
-.redirect-note.is-error {
-    display: flex; gap: .5rem; align-items: flex-start;
-    padding: .75rem 1rem; border-radius: 14px;
-    background: var(--error-soft); color: var(--error); font-weight: 500;
-}
-
-/* Next steps */
-.next {
-    margin-top: 2.5rem;
-    display: grid; gap: .75rem;
-    animation: rise 650ms 220ms var(--ease-out) both;
-}
-.next h3 { font-family: var(--font-display); font-weight: 600; font-size: 1.25rem; margin: 0 0 .25rem; }
+/* Thank-you page only. Colours, type and buttons come from css/oneui.css. */
+body { display: flex; flex-direction: column; min-height: 100vh; min-height: 100dvh; }
+main { flex: 1; width: 100%; max-width: 800px; margin: 0 auto; padding: 2.5rem var(--gutter) 3rem; text-align: center; }
+.home-link { display: inline-flex; align-items: center; gap: .5rem; min-height: 48px; padding: .5rem .9rem; border-radius: var(--pill); color: var(--text); font-size: var(--fs-sm); font-weight: 500; }
+.badge { display: grid; place-items: center; width: 72px; height: 72px; margin: 0 auto 1.25rem; border-radius: 50%; background: var(--primary); color: var(--on-primary); font-size: 1.75rem; }
+.eyebrow { display: block; margin-bottom: .5rem; color: var(--primary); font-size: var(--fs-sm); font-weight: 500; }
+h1 { font-size: clamp(2.5rem, 1.9rem + 2.8vw, 3.75rem); font-weight: 300; }
+.subtitle { max-width: 32rem; margin: .75rem auto 0; color: var(--text-2); font-size: var(--fs-lg); }
+.resource { display: grid; gap: 1.25rem; align-items: center; margin-top: 2rem; padding: 1.25rem; border-radius: var(--r-lg); background: var(--block); text-align: left; }
+.resource-art { position: relative; overflow: hidden; aspect-ratio: 4 / 3; border-radius: var(--r-md); background: var(--tint); }
+.resource-art img { position: absolute; inset: 1.25rem; width: calc(100% - 2.5rem); height: calc(100% - 2.5rem); object-fit: contain; }
+.tag { display: inline-flex; align-items: center; gap: .4rem; margin-bottom: .75rem; padding: .25rem .75rem; border-radius: var(--pill); background: var(--tint); color: var(--on-tint); font-size: var(--fs-xs); font-weight: 500; }
+.resource h2 { font-size: 1.5rem; }
+.resource p { margin: .5rem 0 1.25rem; color: var(--text-2); }
+.resource .redirect-note { min-height: 1.4em; margin: .75rem 0 0; font-size: var(--fs-sm); }
+.resource .redirect-note.is-error { display: flex; gap: .5rem; padding: .75rem 1rem; border-radius: var(--r-md); background: var(--error-tint); color: var(--error); }
+.redirect-note.is-error a { color: inherit; }
+.redirect-note.is-error i { margin-top: .2rem; }
+.btn.disabled { pointer-events: none; }
+.next { margin-top: 2rem; }
+.next h3 { margin-bottom: 1rem; font-size: var(--fs-h3); }
 .next-links { display: flex; flex-wrap: wrap; justify-content: center; gap: .75rem; }
-
-footer {
-    text-align: center; font-size: .875rem; color: var(--text-2);
-    padding: 1.5rem 1.25rem 2rem;
-}
-footer a { color: var(--ink); font-weight: 600; }
-
-@keyframes pop { from { opacity: 0; transform: scale(.7); } }
-@keyframes rise { from { opacity: 0; transform: translateY(18px); } }
-
-@media (min-width: 680px) {
-    main { padding-top: 3.5rem; }
-    .resource { grid-template-columns: 240px 1fr; padding: 1.75rem; gap: 2rem; }
-}
-
-@media (max-width: 420px) {
-    .home-link span { display: none; }
-    .resource .btn { width: 100%; }
-}
-
-@media (hover: hover) and (pointer: fine) {
-    .home-link:hover { background: var(--sand); color: var(--ink); }
-    .btn-gold:hover { background: #F0BC45; box-shadow: 0 14px 28px -10px rgba(233, 174, 46, 1); }
-    .btn-ghost:hover { border-color: var(--ink); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .badge, .resource, .next { animation: fade 300ms ease both; }
-    .btn:active { transform: none; }
-    @keyframes fade { from { opacity: 0; } }
-}
+.next .btn-ghost { background: var(--block); }
+footer { padding: 1.5rem var(--gutter) 2rem; color: var(--text-2); font-size: var(--fs-sm); text-align: center; }
+@media (min-width: 680px) { .resource { grid-template-columns: 260px 1fr; padding: 1.5rem; gap: 2rem; } }
+@media (max-width: 420px) { .home-link span { display: none; } .resource .btn, .next .btn { width: 100%; } }
 </style>
 </head>
 
 <body>
 
-<header class="topbar">
-    <a class="logo" href="/" aria-label="Empowered Teachers Forum, home">
+<header class="app-bar">
+<div class="container">
+    <a class="app-title" href="/" aria-label="Empowered Teachers Forum, home">
         <img src="/images/logo1.png" width="40" height="40" alt="">
-        <span class="logo-name">Empowered Teachers Forum
-            <span class="logo-sub">An initiative by TeachLead Africa</span>
+        <span>Empowered Teachers Forum
+            <small>An initiative by TeachLead Africa</small>
         </span>
     </a>
     <a class="home-link" href="/"><i class="fa-solid fa-house" aria-hidden="true"></i><span>Home</span></a>
+</div>
 </header>
 
 <main>
@@ -222,7 +73,7 @@ footer a { color: var(--ink); font-weight: 600; }
             <h2 id="resourceTitle"></h2>
             <p id="resourceDescription"></p>
             <!-- No "download" attribute here: the script adds it only for real PDF files. -->
-            <a id="downloadButton" class="btn btn-gold" href="/#resources">
+            <a id="downloadButton" class="btn" href="/#resources">
                 <i class="fa-solid fa-download" aria-hidden="true"></i>
                 <span id="downloadLabel">Download resource</span>
             </a>

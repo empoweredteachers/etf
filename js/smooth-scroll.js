@@ -33,7 +33,6 @@
     '.service-card',
     '.forum-section > .container',
     '.activity-columns > div',
-    '.activity-join-cta',
   ];
 
   /* ---------- Smooth scrolling ---------- */
