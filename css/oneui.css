@@ -10,6 +10,7 @@
      labels under the phone navigation icons (12px).
    - One main colour, used for the things people tap.
    - Corners: 26px for blocks and pictures, 20px and 12px for smaller ones.
+   - Our own touch: a thin gold edge on blocks and bars, a gold frame on pictures.
    - At least 24px of space at the sides, and a dark mode.
    ===================================================================== */
 
@@ -40,6 +41,7 @@
     --gold: #D99A1C;        /* small accents only */
     --gold-tint: #FBEFD3;
     --on-gold-tint: #6B4700;
+    --trim: #DDB35A;        /* thin gold edge on blocks and bars */
     --error: #B42318;
     --error-tint: #FDECEA;
 
@@ -82,6 +84,7 @@
         --gold: #F0B93F;
         --gold-tint: #3A2E12;
         --on-gold-tint: #F9DFA0;
+        --trim: #8C6C2C;
         --error: #FFB4A8;
         --error-tint: #42201C;
         --shadow-float: 0 6px 24px rgba(0, 0, 0, .6);
@@ -188,6 +191,7 @@ h1 em, h2 em { font-style: normal; color: var(--primary); }
     position: sticky;
     top: 0;
     z-index: 50;
+    border-bottom: 1px solid var(--trim);
     background: var(--bar);
     -webkit-backdrop-filter: blur(20px);
     backdrop-filter: blur(20px);
@@ -519,6 +523,22 @@ h1 em, h2 em { font-style: normal; color: var(--primary); }
     transition: background-color 200ms ease;
 }
 @media (hover: hover) and (pointer: fine) { .social a:hover { background: var(--fill-hover); } }
+
+/* ---------------------------------------------------------------
+   Gold trim: a thin edge on every block, a frame on pictures.
+   Change --gold and --trim at the top to adjust both.
+   --------------------------------------------------------------- */
+
+.ui-doc .doc, .ui-card .card, .team-list, .gallery-grid .gallery-item, .social a,
+.ui-promo .card, .ui-promo .quote, .ui-promo .about-card, .ui-promo .mission-card, .ui-promo .service-card,
+.ui-promo .resource, .ui-promo .content, .ui-promo .panel, .ui-promo .stats > div, .ui-promo .inside ul,
+.ui-promo .cover, .ui-promo .cta .container, .ui-promo .forum-section .container {
+    border: 1px solid var(--trim);
+}
+
+.ui-promo .cover img { border: 2px solid var(--gold); border-radius: var(--r-sm); }
+.app-title img, .ui-promo .hero-logo, .team-photo { box-shadow: 0 0 0 2px var(--gold); }
+.gallery-grid .gallery-item img { border-bottom: 2px solid var(--gold); }
 
 @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }

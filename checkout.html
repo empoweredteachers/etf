@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Secure Checkout | Empowered Teachers Forum</title>
-<link rel="icon" href="images/logo1.png">
+<link rel="icon" href="images/web/icon.png">
 
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
 
@@ -22,13 +22,13 @@
 .eyebrow { display: inline-flex; align-items: center; gap: .5rem; margin-bottom: 1rem; padding: .4rem 1rem; border-radius: var(--pill); background: var(--tint); color: var(--on-tint); font-size: var(--fs-sm); font-weight: 500; }
 .back-link { display: inline-flex; align-items: center; gap: .5rem; min-height: 48px; padding: .5rem .9rem; border-radius: var(--pill); color: var(--text); font-size: var(--fs-sm); font-weight: 500; }
 
-.panel { padding: 1.5rem; border-radius: var(--r-lg); background: var(--block); }
+.panel { padding: 1.5rem; border: 1px solid var(--trim); border-radius: var(--r-lg); background: var(--block); }
 .panel-title { display: flex; align-items: center; gap: .75rem; margin-bottom: 1.25rem; font-size: var(--fs-h3); }
 .step { display: grid; place-items: center; flex: none; width: 28px; height: 28px; border-radius: 50%; background: var(--tint); color: var(--on-tint); font-size: var(--fs-sm); }
 
 .items { display: grid; gap: .75rem; margin: 0; padding: 0; list-style: none; }
 .item { display: grid; grid-template-columns: 56px 1fr; gap: 1rem; align-items: center; padding: .75rem; border-radius: var(--r-md); background: var(--fill); }
-.item-cover { display: grid; place-items: center; width: 56px; height: 72px; overflow: hidden; border-radius: var(--r-sm); background: var(--tint); color: var(--on-tint); font-size: 1.25rem; }
+.item-cover { display: grid; place-items: center; width: 56px; height: 72px; overflow: hidden; border-radius: var(--r-sm); background: var(--tint); color: var(--on-tint); font-size: 1.25rem; border: 1px solid var(--gold); }
 .item-cover img { width: 100%; height: 100%; object-fit: cover; }
 .item-name, .item-meta, .item-price { display: block; }
 .item-name { font-weight: 500; line-height: 1.35; }
@@ -97,7 +97,7 @@ form > .field-hint { margin-top: 1rem; }
 <header class="app-bar">
 <div class="container">
     <a class="app-title" href="index.html" aria-label="Empowered Teachers Forum, home">
-        <img src="images/logo1.png" width="40" height="40" alt="">
+        <img src="images/web/logo.webp" width="40" height="40" alt="">
         <span>Empowered Teachers Forum
             <small>An initiative by TeachLead Africa</small>
         </span>
@@ -202,8 +202,8 @@ form > .field-hint { margin-top: 1rem; }
 // ===== Product catalog =====
 // Keys must match the data-offer ids on index.html (handbook, corporate, timeless).
 const PRODUCTS = {
-    handbook:  { name: "Global Educator's Job Search Handbook", image: "images/handbook.png" },
-    corporate: { name: "Corporate To Classroom Guide",           image: "images/corporatebook.png" },
+    handbook:  { name: "Global Educator's Job Search Handbook", image: "images/web/handbook.webp" },
+    corporate: { name: "Corporate To Classroom Guide",           image: "images/web/corporatebook.webp" },
     timeless:  { name: "Timeless Job Search Strategies",         image: "" }
 };
 

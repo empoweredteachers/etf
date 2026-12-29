@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Your Resource is Ready | Empowered Teachers Forum</title>
-<link rel="icon" href="/images/logo1.png">
+<link rel="icon" href="/images/web/icon.png">
 
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
 
@@ -22,9 +22,9 @@ main { flex: 1; width: 100%; max-width: 800px; margin: 0 auto; padding: 2.5rem v
 .eyebrow { display: block; margin-bottom: .5rem; color: var(--primary); font-size: var(--fs-sm); font-weight: 500; }
 h1 { font-size: clamp(2.5rem, 1.9rem + 2.8vw, 3.75rem); font-weight: 300; }
 .subtitle { max-width: 32rem; margin: .75rem auto 0; color: var(--text-2); font-size: var(--fs-lg); }
-.resource { display: grid; gap: 1.25rem; align-items: center; margin-top: 2rem; padding: 1.25rem; border-radius: var(--r-lg); background: var(--block); text-align: left; }
-.resource-art { position: relative; overflow: hidden; aspect-ratio: 4 / 3; border-radius: var(--r-md); background: var(--tint); }
-.resource-art img { position: absolute; inset: 1.25rem; width: calc(100% - 2.5rem); height: calc(100% - 2.5rem); object-fit: contain; }
+.resource { border: 1px solid var(--trim); display: grid; gap: 1.25rem; align-items: center; margin-top: 2rem; padding: 1.25rem; border-radius: var(--r-lg); background: var(--block); text-align: left; }
+.resource-art { position: relative; overflow: hidden; aspect-ratio: 1; border: 2px solid var(--gold); border-radius: var(--r-md); background: var(--tint); }
+.resource-art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .tag { display: inline-flex; align-items: center; gap: .4rem; margin-bottom: .75rem; padding: .25rem .75rem; border-radius: var(--pill); background: var(--tint); color: var(--on-tint); font-size: var(--fs-xs); font-weight: 500; }
 .resource h2 { font-size: 1.5rem; }
 .resource p { margin: .5rem 0 1.25rem; color: var(--text-2); }
@@ -48,7 +48,7 @@ footer { padding: 1.5rem var(--gutter) 2rem; color: var(--text-2); font-size: va
 <header class="app-bar">
 <div class="container">
     <a class="app-title" href="/" aria-label="Empowered Teachers Forum, home">
-        <img src="/images/logo1.png" width="40" height="40" alt="">
+        <img src="/images/web/logo.webp" width="40" height="40" alt="">
         <span>Empowered Teachers Forum
             <small>An initiative by TeachLead Africa</small>
         </span>
@@ -66,7 +66,7 @@ footer { padding: 1.5rem var(--gutter) 2rem; color: var(--text-2); font-size: va
 
     <section class="resource" aria-labelledby="resourceTitle">
         <div class="resource-art">
-            <img id="resourceImage" src="/images/logo1.png" alt="">
+            <img id="resourceImage" src="/images/web/logo.webp" alt="">
         </div>
         <div>
             <span class="tag" id="resourceTag"><i class="fa-solid fa-gift" aria-hidden="true"></i> Free resource</span>
@@ -103,19 +103,19 @@ const resources = {
     "free-checklist": {
         title: "International Teacher Readiness Checklist",
         description: "Assess whether you're ready to apply for international teaching opportunities.",
-        image: "/images/ChecklistFreee.png",
+        image: "/images/web/checklist.webp",
         file: "/downloads/ReadinessChecklist.pdf"
     },
     "free-ai-cv": {
         title: "AI CV Review Prompt",
         description: "Review your CV like an international school recruiter using AI.",
-        image: "/images/aicv.png",
+        image: "/images/web/aicv.webp",
         file: "/downloads/AICVReview.pdf"
     },
     "community": {
         title: "Welcome to the community",
         description: "Explore our growing collection of free resources designed for teachers.",
-        image: "/images/logo1.png",
+        image: "/images/web/logo.webp",
         file: null
     }
 };
