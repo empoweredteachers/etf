@@ -9,301 +9,20 @@
 <title>From Corporate to Classroom | Empowered Teachers Forum</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
-
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-
-<style>
-
-*{
-margin:0;
-padding:0;
-box-sizing:border-box;
-}
-
-html{
-scroll-behavior:smooth;
-}
-
-body{
-font-family:'Inter',sans-serif;
-background:#fff;
-color:#333;
-line-height:1.7;
-}
-
-.container{
-width:90%;
-max-width:1180px;
-margin:auto;
-}
-
-section{
-padding:90px 0;
-}
-
-img{
-max-width:100%;
-display:block;
-}
-
-h1,h2,h3{
-font-family:'Montserrat',sans-serif;
-}
-
-header{
-position:sticky;
-top:0;
-background:#fff;
-box-shadow:0 3px 18px rgba(0,0,0,.08);
-z-index:999;
-}
-
-.nav{
-display:flex;
-justify-content:space-between;
-align-items:center;
-padding:18px 0;
-}
-
-.logo{
-font-size:1.3rem;
-font-weight:800;
-color:#082B4D;
-}
-
-.btn{
-display:inline-block;
-padding:16px 34px;
-border-radius:8px;
-text-decoration:none;
-font-weight:700;
-transition:.3s;
-}
-
-.btn-primary{
-background:#C8A24A;
-color:#222;
-}
-
-.btn-primary:hover{
-transform:translateY(-2px);
-}
-
-.btn-secondary{
-border:2px solid white;
-color:white;
-}
-
-.hero{
-
-background:linear-gradient(135deg,#082B4D,#123E68);
-
-color:white;
-
-}
-
-.hero-grid{
-
-display:grid;
-
-grid-template-columns:1fr 1fr;
-
-gap:70px;
-
-align-items:center;
-
-}
-
-.badge{
-
-display:inline-block;
-
-padding:10px 20px;
-
-border-radius:40px;
-
-background:#C8A24A;
-
-color:#222;
-
-font-weight:700;
-
-margin-bottom:25px;
-
-}
-
-.hero h1{
-
-font-size:3.6rem;
-
-line-height:1.05;
-
-margin-bottom:25px;
-
-}
-
-.hero p{
-
-font-size:1.15rem;
-
-margin-bottom:35px;
-
-}
-
-.hero-buttons{
-
-display:flex;
-
-gap:18px;
-
-flex-wrap:wrap;
-
-margin-bottom:45px;
-
-}
-
-.stats{
-
-display:flex;
-
-gap:45px;
-
-flex-wrap:wrap;
-
-}
-
-.stats h3{
-
-font-size:2rem;
-
-}
-
-.book{
-
-max-width:430px;
-
-margin:auto;
-
-filter:drop-shadow(0 25px 45px rgba(0,0,0,.4));
-
-}
-
-.problem{
-
-background:#f8f8f8;
-
-}
-
-.section-title{
-
-text-align:center;
-
-font-size:2.5rem;
-
-margin-bottom:20px;
-
-color:#082B4D;
-
-}
-
-.section-sub{
-
-text-align:center;
-
-max-width:760px;
-
-margin:auto;
-
-margin-bottom:60px;
-
-}
-
-.grid-3{
-
-display:grid;
-
-grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
-
-gap:30px;
-
-}
-
-.card{
-
-background:white;
-
-padding:35px;
-
-border-radius:15px;
-
-box-shadow:0 10px 25px rgba(0,0,0,.08);
-
-}
-
-.card h3{
-
-margin:15px 0;
-
-color:#082B4D;
-
-}
-
-@media(max-width:900px){
-
-.hero-grid{
-
-grid-template-columns:1fr;
-
-text-align:center;
-
-}
-
-.hero h1{
-
-font-size:2.5rem;
-
-}
-
-.hero-buttons{
-
-justify-content:center;
-
-}
-
-.stats{
-
-justify-content:center;
-
-}
-
-}
-
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/oneui.css">
 
 </head>
 
-<body>
+<body class="ui-promo">
 
-<header>
-
-<div class="container nav">
-
-<div class="logo">
-
-From Corporate to Classroom
-
+<header class="app-bar">
+<div class="container">
+<a class="app-title" href="/"><img src="/images/logo1.png" width="40" height="40" alt="">
+<span>From Corporate to Classroom</span></a>
+<a href="#buy" class="btn btn-sm">Get the eBook</a>
 </div>
-
-<a href="#buy" class="btn btn-primary">
-
-Get the eBook
-
-</a>
-
-</div>
-
 </header>
 
 <section class="hero">
@@ -376,10 +95,8 @@ See What's Inside
 
 </div>
 
-<div>
-
-<img src="images/corporate-book.png" class="book" alt="From Corporate to Classroom">
-
+<div class="cover">
+<img src="images/corporatebook.png" alt="From Corporate to Classroom cover">
 </div>
 
 </div>
@@ -531,10 +248,8 @@ Inside the eBook
 
 </div>
 
-<div>
-
-<img src="images/corporate-book.png" alt="From Corporate to Classroom">
-
+<div class="cover">
+<img src="images/corporatebook.png" alt="From Corporate to Classroom cover">
 </div>
 
 </div>
@@ -543,11 +258,10 @@ Inside the eBook
 
 <section class="author">
 
-<div class="container author-grid">
+<!-- TODO: add the author's photo here (images/author.jpg was never uploaded) -->
+<div class="container">
 
-<img src="images/author.jpg" alt="Leonard Mwendwa">
-
-<div>
+<div class="panel">
 
 <h2>
 Meet the Author
@@ -683,7 +397,6 @@ Get My eBook
 A Practical Guide to Transitioning into International School Teaching
 
 </p>
-/*i */
 </div>
 
 </footer>

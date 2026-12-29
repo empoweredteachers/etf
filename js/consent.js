@@ -55,15 +55,15 @@
             bar.setAttribute("aria-label", "Cookie choices");
             bar.innerHTML =
                 "<style>" +
-                ".cc{position:fixed;left:16px;right:16px;bottom:16px;z-index:2147483000;max-width:560px;margin:auto;" +
-                "padding:18px 20px;border-radius:14px;background:#fff;color:#0F1B2D;border:1px solid #E6DDCF;" +
-                "box-shadow:0 12px 40px rgba(15,27,45,.28);font:400 15px/1.5 inherit;font-family:inherit}" +
-                ".cc p{margin:0 0 14px;color:#0F1B2D;font-size:15px}.cc a{color:#1E6E64;text-decoration:underline}" +
+                ".cc{position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:2147483000;max-width:560px;margin:auto;" +
+                "padding:20px 24px;border-radius:26px;background:var(--block,#fcfcfc);color:var(--text,#101012);" +
+                "box-shadow:0 6px 24px rgba(0,0,0,.24);font-size:15px;line-height:1.5}" +
+                ".cc p{margin:0 0 16px}.cc a{color:inherit;text-decoration:underline}" +
                 ".cc div{display:flex;gap:10px}" +
-                ".cc button{flex:1;min-height:44px;padding:8px 14px;border-radius:10px;border:2px solid #0F1B2D;" +
-                "background:#fff;color:#0F1B2D;font:600 15px/1.2 inherit;font-family:inherit;cursor:pointer}" +
-                ".cc button:hover{background:#F4EDE2}" +
-                ".cc button:focus-visible{outline:3px solid #E9AE2E;outline-offset:2px}" +
+                ".cc button{flex:1;min-height:48px;padding:8px 14px;border-radius:999px;border:0;" +
+                "background:var(--fill,#ededf0);color:var(--text,#101012);font-size:15px;font-weight:500;font-family:inherit;cursor:pointer}" +
+                ".cc button:hover{background:var(--fill-hover,#e2e2e6)}" +
+                ".cc button:focus-visible{outline:3px solid var(--primary,#0b6b4a);outline-offset:2px}" +
                 "</style>" +
                 "<p>We'd like to use the Meta (Facebook) Pixel to see how our ads perform. " +
                 "It only runs if you accept. <a href=\"/privacy.html\">Privacy policy</a></p>" +

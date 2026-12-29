@@ -1,0 +1,526 @@
+/* =====================================================================
+   Empowered Teachers Forum: shared design, based on Samsung's One UI
+   guidelines (design.samsung.com/global/contents/one-ui).
+   Every page loads this file. Homepage-only layout is in css/home.css.
+
+   What comes from One UI:
+   - Content sits in white, large-cornered "focus blocks" on a calm grey page.
+   - Titles sit at the top; buttons and navigation stay within thumb reach.
+   - Roboto, with large light titles. No text under 13px, except the
+     labels under the phone navigation icons (12px).
+   - One main colour, used for the things people tap.
+   - Corners: 26px for blocks and pictures, 20px and 12px for smaller ones.
+   - At least 24px of space at the sides, and a dark mode.
+   ===================================================================== */
+
+/* ---------------------------------------------------------------
+   Colours, sizes and shapes
+   --------------------------------------------------------------- */
+
+:root {
+    color-scheme: light dark;
+
+    /* Main colour: the green of the logo. To use Samsung's own blue instead,
+       set --primary to #0072DE here and to #3E91FF in the dark block below,
+       and change --primary-hover, --tint and --on-tint to match. */
+    --primary: #0B6B4A;
+    --primary-hover: #095A3E;
+    --on-primary: #FFFFFF;
+    --tint: #DFF0E8;
+    --on-tint: #0A4A34;
+
+    --bg: #F2F2F4;          /* page */
+    --block: #FCFCFC;       /* focus block */
+    --fill: #EDEDF0;        /* inputs, quiet buttons and insets in a block */
+    --fill-hover: #E2E2E6;
+    --line: #DEDEE2;
+    --bar: rgba(252, 252, 252, .94);
+    --text: #101012;
+    --text-2: #5C5C63;
+    --gold: #D99A1C;        /* small accents only */
+    --gold-tint: #FBEFD3;
+    --on-gold-tint: #6B4700;
+    --error: #B42318;
+    --error-tint: #FDECEA;
+
+    --font: Roboto, "Samsung One", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --fs-xs: .8125rem;      /* 13px, the smallest size One UI recommends */
+    --fs-sm: .875rem;
+    --fs-md: 1rem;
+    --fs-lg: 1.125rem;
+    --fs-h3: 1.25rem;
+    --fs-h2: clamp(1.75rem, 1.4rem + 1.5vw, 2.5rem);
+    --fs-h1: clamp(2.5rem, 1.9rem + 2.8vw, 4.25rem);
+
+    --r-lg: 26px;
+    --r-md: 20px;
+    --r-sm: 12px;
+    --pill: 999px;
+    --gutter: 24px;
+    --shadow-float: 0 6px 24px rgba(0, 0, 0, .14);
+
+    --ease: cubic-bezier(.22, .25, 0, 1);
+    --nav-h: 0px;           /* height of the phone navigation, where a page has one */
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --primary: #5FCB9A;
+        --primary-hover: #7AD8AD;
+        --on-primary: #06281B;
+        --tint: #17392C;
+        --on-tint: #CDEFDF;
+
+        --bg: #080808;
+        --block: #1D1D1F;
+        --fill: #2C2C30;
+        --fill-hover: #38383D;
+        --line: #3A3A3F;
+        --bar: rgba(29, 29, 31, .94);
+        --text: #FAFAFA;
+        --text-2: #B0B0B6;
+        --gold: #F0B93F;
+        --gold-tint: #3A2E12;
+        --on-gold-tint: #F9DFA0;
+        --error: #FFB4A8;
+        --error-tint: #42201C;
+        --shadow-float: 0 6px 24px rgba(0, 0, 0, .6);
+    }
+}
+
+/* ---------------------------------------------------------------
+   Base
+   --------------------------------------------------------------- */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding: 88px 0 calc(16px + var(--nav-h));
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    margin: 0;
+    font-family: var(--font);
+    font-size: var(--fs-md);
+    line-height: 1.55;
+    color: var(--text);
+    background: var(--bg);
+    -webkit-font-smoothing: antialiased;
+}
+
+img { display: block; max-width: 100%; height: auto; }
+a { color: var(--primary); }
+p { margin: 0; }
+button, input { font: inherit; }
+[hidden] { display: none !important; }
+
+h1, h2, h3, h4 {
+    margin: 0;
+    font-weight: 500;
+    line-height: 1.25;
+    text-wrap: balance;
+}
+
+h1 { font-size: var(--fs-h2); font-weight: 400; }
+h1 em, h2 em { font-style: normal; color: var(--primary); }
+
+:focus-visible { outline: 3px solid var(--primary); outline-offset: 3px; }
+
+.container { width: min(100% - 2 * var(--gutter), 1160px); margin-inline: auto; }
+
+.sr-only {
+    position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+    overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+/* ---------------------------------------------------------------
+   Buttons: flat colour, fully rounded, at least 48px tall
+   --------------------------------------------------------------- */
+
+.btn, .btn-primary, .pay-btn, .ui-card button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .6rem;
+    min-height: 48px;
+    padding: .7rem 1.6rem;
+    border: 0;
+    border-radius: var(--pill);
+    background: var(--primary);
+    color: var(--on-primary);
+    font-size: var(--fs-md);
+    font-weight: 500;
+    line-height: 1.25;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    transition: background-color 200ms ease, transform 200ms var(--ease);
+}
+
+.btn:active, .btn-primary:active, .pay-btn:active, .ui-card button:active { transform: scale(.97); }
+
+.btn[disabled], .btn.disabled { background: var(--fill); color: var(--text-2); cursor: not-allowed; transform: none; }
+
+.btn-sm { min-height: 44px; padding: .5rem 1.25rem; font-size: var(--fs-sm); }
+.btn-lg { min-height: 54px; padding-inline: 2rem; }
+.btn-block { width: 100%; }
+
+/* The quieter of two buttons */
+.btn.btn-ghost, .btn.btn-ghost-light, .btn.btn-secondary, .btn.secondary {
+    background: var(--fill);
+    color: var(--text);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .btn:not([disabled]):not(.disabled):hover, .btn-primary:hover, .pay-btn:hover, .ui-card button:hover { background: var(--primary-hover); }
+    .btn.btn-ghost:hover, .btn.btn-ghost-light:hover, .btn.btn-secondary:hover, .btn.secondary:hover { background: var(--fill-hover); }
+}
+
+/* ---------------------------------------------------------------
+   Top bar for the smaller pages
+   --------------------------------------------------------------- */
+
+.app-bar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: var(--bar);
+    -webkit-backdrop-filter: blur(20px);
+    backdrop-filter: blur(20px);
+}
+
+.app-bar .container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 64px;
+    padding-block: .5rem;
+}
+
+.app-bar a { text-decoration: none; }
+
+.app-title {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    min-width: 0;
+    min-height: 48px;
+    color: var(--text);
+    font-size: var(--fs-lg);
+    font-weight: 500;
+    line-height: 1.2;
+}
+
+.app-title img { flex: none; width: 40px; height: 40px; border-radius: 50%; object-fit: cover; background: #fff; }
+.app-title small { display: block; margin-top: 2px; color: var(--text-2); font-size: var(--fs-xs); font-weight: 400; }
+
+.app-links { display: flex; align-items: center; gap: .25rem; margin: 0; padding: 0; list-style: none; }
+
+.app-links a:not(.btn) {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    min-height: 48px;
+    padding: .5rem .9rem;
+    border-radius: var(--pill);
+    color: var(--text);
+    font-size: var(--fs-sm);
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.app-bar .btn { flex: none; white-space: nowrap; }
+
+@media (hover: hover) and (pointer: fine) {
+    .app-links a:not(.btn):hover { background: var(--fill); }
+}
+
+@media (max-width: 520px) {
+    .app-title { font-size: var(--fs-md); }
+    .app-title small { display: none; }
+    .app-links a:not(.btn) { padding-inline: .6rem; }
+}
+
+/* ---------------------------------------------------------------
+   Policy pages: privacy, terms, refunds
+   --------------------------------------------------------------- */
+
+.ui-doc main { width: min(100% - 2 * var(--gutter), 780px); margin: 2.5rem auto 3rem; }
+.ui-doc h1 { margin-bottom: .35rem; }
+.ui-doc .updated { margin-bottom: 1.5rem; color: var(--text-2); font-size: var(--fs-sm); }
+.ui-doc .doc { padding: 2rem; border-radius: var(--r-lg); background: var(--block); }
+.ui-doc .doc h2 { margin: 2rem 0 .5rem; font-size: var(--fs-h3); }
+.ui-doc .doc p { margin-bottom: .75rem; }
+.ui-doc .doc ul { margin: 0 0 .75rem; padding-left: 1.4rem; }
+.ui-doc .doc li { margin-bottom: .4rem; }
+.ui-doc .note { margin: 1.25rem 0; padding: 1rem 1.25rem; border-radius: var(--r-md); background: var(--tint); color: var(--on-tint); }
+.ui-doc .note a { color: inherit; }
+.ui-doc .link-button { padding: 0; border: 0; background: none; color: var(--primary); text-decoration: underline; cursor: pointer; }
+.ui-doc footer { padding: 0 var(--gutter) 2.5rem; color: var(--text-2); font-size: var(--fs-sm); text-align: center; }
+.ui-doc footer a { display: inline-block; padding: .6rem .5rem; color: var(--text); }
+
+@media (max-width: 520px) {
+    .ui-doc .doc { padding: 1.5rem; }
+}
+
+/* ---------------------------------------------------------------
+   One-block pages: payment, processing, confirmation
+   --------------------------------------------------------------- */
+
+.ui-card {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    min-height: 100dvh;
+    padding: var(--gutter);
+}
+
+.ui-card .card {
+    width: 100%;
+    max-width: 600px;
+    padding: 2.5rem 2rem;
+    border-radius: var(--r-lg);
+    background: var(--block);
+    text-align: center;
+}
+
+.ui-card .logo { margin-bottom: 1.25rem; color: var(--primary); font-size: var(--fs-sm); font-weight: 500; }
+.ui-card .card > p { margin-top: .75rem; color: var(--text-2); }
+.ui-card .card > p strong { color: var(--text); }
+
+.ui-card .check {
+    display: grid;
+    place-items: center;
+    width: 72px;
+    height: 72px;
+    margin: 0 auto 1.25rem;
+    border-radius: 50%;
+    background: var(--primary);
+    color: var(--on-primary);
+    font-size: 2rem;
+}
+
+.ui-card .spinner {
+    width: 56px;
+    height: 56px;
+    margin: 0 auto 1.5rem;
+    border: 5px solid var(--fill);
+    border-top-color: var(--primary);
+    border-radius: 50%;
+    animation: ui-spin 1s linear infinite;
+}
+
+@keyframes ui-spin { to { transform: rotate(360deg); } }
+
+.ui-card .status { margin-top: 1.5rem; color: var(--primary); font-weight: 500; }
+
+/* Grouped details inside the block */
+.ui-card .product, .ui-card .next, .ui-card .event-info, .ui-card .box, .ui-card .reference {
+    margin-top: 1rem;
+    padding: 1.25rem;
+    border-radius: var(--r-md);
+    background: var(--fill);
+    text-align: left;
+}
+
+.ui-card .reference { margin-top: 1.5rem; background: var(--tint); color: var(--on-tint); overflow-wrap: anywhere; }
+.ui-card .product h3, .ui-card .next h3, .ui-card .event-info h3, .ui-card .box h3, .ui-card .product-title { margin-bottom: .5rem; font-size: var(--fs-lg); font-weight: 500; }
+.ui-card .product ul, .ui-card .next ul { margin: 0; padding-left: 1.25rem; line-height: 1.8; }
+.ui-card .box p + p { margin-top: .75rem; }
+.ui-card .big { font-size: 1.75rem; font-weight: 500; letter-spacing: .02em; }
+.ui-card .row { display: flex; justify-content: space-between; gap: 1rem; margin-top: .5rem; }
+.ui-card .rule { margin: 1rem 0; border: 0; border-top: 1px solid var(--line); }
+
+.ui-card .btn, .ui-card button { width: 100%; min-height: 54px; margin-top: 1rem; }
+.ui-card button:disabled { opacity: .6; cursor: progress; }
+#downloads { margin-top: 1rem; }
+#downloads br { display: none; }
+
+.ui-card .payment-title { margin-top: 1.75rem; font-size: var(--fs-sm); color: var(--primary); text-align: left; }
+
+.ui-card .payment-option {
+    display: block;
+    margin-top: .75rem;
+    padding: 1.1rem 1.25rem;
+    border: 2px solid transparent;
+    border-radius: var(--r-md);
+    background: var(--fill);
+    text-align: left;
+    cursor: pointer;
+    transition: background-color 200ms ease, border-color 200ms ease;
+}
+
+.ui-card .payment-option.selected { border-color: var(--primary); background: var(--tint); color: var(--on-tint); }
+.ui-card .option-header { display: flex; align-items: center; gap: .75rem; }
+.ui-card .option-header strong { font-weight: 500; }
+.ui-card .payment-option input { flex: none; width: 22px; height: 22px; margin: 0; accent-color: var(--primary); }
+.ui-card .payment-option p { margin-top: .35rem; font-size: var(--fs-sm); }
+
+.ui-card .secure, .ui-card .note, .ui-card .footer, .ui-card footer { margin-top: 1.5rem; color: var(--text-2); font-size: var(--fs-sm); }
+
+@media (max-width: 520px) {
+    .ui-card { padding: 1rem; }
+    .ui-card .card { padding: 2rem 1.25rem; }
+}
+
+/* ---------------------------------------------------------------
+   Promo pages: the two guides, TeachLead Africa, thank-you, activities
+   --------------------------------------------------------------- */
+
+.ui-promo section, .ui-promo .ui-section { padding-block: clamp(1.75rem, 1.25rem + 2vw, 3rem); }
+
+.ui-promo .hero { padding-block: clamp(2.5rem, 1.5rem + 4vw, 5rem) clamp(1.75rem, 1.25rem + 2vw, 3rem); }
+.ui-promo .hero h1 { font-size: clamp(2.25rem, 1.7rem + 2.4vw, 3.5rem); font-weight: 300; line-height: 1.15; }
+.ui-promo .hero h1 span { color: var(--primary); font-weight: 400; }
+.ui-promo .hero p { max-width: 60ch; margin-top: 1.25rem; color: var(--text-2); font-size: var(--fs-lg); }
+.ui-promo .hero-center { text-align: center; }
+.ui-promo .hero-center p { margin-inline: auto; }
+.ui-promo .hero-logo { width: 112px; height: 112px; margin: 0 auto 1.5rem; border-radius: 50%; }
+
+.ui-promo .hero-grid, .ui-promo .inside { display: grid; gap: 2rem; align-items: center; }
+
+.ui-promo .badge, .ui-promo .initiative {
+    display: inline-block;
+    margin-bottom: 1.25rem;
+    padding: .4rem 1rem;
+    border-radius: var(--pill);
+    background: var(--tint);
+    color: var(--on-tint);
+    font-size: var(--fs-sm);
+    font-weight: 500;
+}
+
+.ui-promo .hero-grid > *, .ui-promo .inside > *, .ui-promo .stats > * { min-width: 0; }
+
+.ui-promo .hero-buttons { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2rem; }
+
+.ui-promo .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: .75rem; margin-top: 2rem; }
+.ui-promo .stats > div { padding: 1rem 1.1rem; border-radius: var(--r-md); background: var(--block); }
+.ui-promo .stats h3 { font-size: 1.75rem; font-weight: 300; }
+.ui-promo .stats p { margin-top: .15rem; font-size: var(--fs-xs); }
+
+.ui-promo .cover { display: grid; place-items: center; padding: 2rem; border-radius: var(--r-lg); background: var(--tint); }
+.ui-promo .cover img { width: auto; max-height: 460px; }
+
+.ui-promo .section-title { font-size: var(--fs-h2); font-weight: 400; }
+.ui-promo .section-title h2 { font-size: inherit; font-weight: inherit; }
+.ui-promo .section-title p, .ui-promo .section-sub { max-width: 65ch; margin-top: .75rem; color: var(--text-2); font-size: var(--fs-md); }
+
+.ui-promo .grid-3, .ui-promo .testimonial-grid, .ui-promo .about-grid, .ui-promo .mission-grid,
+.ui-promo .service-grid, .ui-promo .resources {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+    gap: 1rem;
+    margin-top: 1.5rem;
+}
+
+/* Focus blocks */
+.ui-promo .card, .ui-promo .quote, .ui-promo .about-card, .ui-promo .mission-card, .ui-promo .service-card,
+.ui-promo .resource, .ui-promo .content, .ui-promo .panel {
+    padding: 1.75rem;
+    border-radius: var(--r-lg);
+    background: var(--block);
+}
+
+.ui-promo .content { margin-top: 1.5rem; }
+.ui-promo .content p + p { margin-top: 1rem; }
+.ui-promo .card h3, .ui-promo .about-card h3, .ui-promo .mission-card h3, .ui-promo .service-card h3, .ui-promo .resource h3 { margin-bottom: .5rem; font-size: var(--fs-h3); }
+.ui-promo .card p, .ui-promo .about-card p, .ui-promo .mission-card p, .ui-promo .service-card p, .ui-promo .resource p { color: var(--text-2); }
+.ui-promo .service-number { margin-bottom: .5rem; color: var(--primary); font-size: var(--fs-sm); font-weight: 500; }
+
+.ui-promo .resource { display: flex; flex-direction: column; align-items: flex-start; }
+.ui-promo .resource .icon { margin-bottom: .75rem; font-size: 2.25rem; line-height: 1; }
+.ui-promo .resource .btn { margin-top: auto; }
+.ui-promo .resource p { margin-bottom: 1.5rem; }
+
+.ui-promo .inside h2, .ui-promo .author h2, .ui-promo .panel h2 { margin-bottom: 1rem; font-size: var(--fs-h2); font-weight: 400; }
+.ui-promo .inside ul { margin: 0; padding: .5rem 1.75rem; border-radius: var(--r-lg); background: var(--block); list-style: none; }
+.ui-promo .inside li { padding: .85rem 0; }
+.ui-promo .inside li + li { border-top: 1px solid var(--line); }
+
+.ui-promo .quote { color: var(--gold); letter-spacing: .1em; }
+.ui-promo .quote p, .ui-promo .quote strong { color: var(--text); letter-spacing: normal; }
+.ui-promo .quote p { margin-block: .75rem; font-size: var(--fs-lg); }
+.ui-promo .quote strong { font-size: var(--fs-sm); font-weight: 500; }
+
+.ui-promo .notice { margin-block: 1.25rem; padding: 1.25rem; border-radius: var(--r-md); background: var(--gold-tint); color: var(--on-gold-tint); }
+
+/* The call to action: the one block in the main colour's light shade */
+.ui-promo .cta .container, .ui-promo .forum-section .container {
+    padding: clamp(2rem, 1.5rem + 2vw, 3.5rem);
+    border-radius: var(--r-lg);
+    background: var(--tint);
+    color: var(--on-tint);
+}
+.ui-promo .cta h2, .ui-promo .forum-section h2 { font-size: var(--fs-h2); font-weight: 400; }
+.ui-promo .cta p, .ui-promo .forum-section p { max-width: 65ch; margin-top: .75rem; }
+.ui-promo .cta .btn { margin-top: 1.5rem; }
+.ui-promo .forum-section .initiative { background: var(--block); color: var(--text); }
+.ui-promo .slogan { margin-top: 1.25rem; font-weight: 500; }
+
+.ui-promo > footer { padding: 2rem var(--gutter) 3rem; color: var(--text-2); font-size: var(--fs-sm); text-align: center; }
+.ui-promo > footer p + p { margin-top: .4rem; }
+.ui-promo > footer .container { width: auto; }
+
+@media (min-width: 900px) {
+    .ui-promo .hero-grid { grid-template-columns: 1.2fr .8fr; gap: 3rem; }
+    .ui-promo .inside { grid-template-columns: 1fr 1fr; gap: 1rem; align-items: stretch; }
+}
+
+@media (max-width: 520px) {
+    .ui-promo .hero-buttons .btn { width: 100%; }
+    .ui-promo .card, .ui-promo .quote, .ui-promo .about-card, .ui-promo .mission-card, .ui-promo .service-card,
+    .ui-promo .resource, .ui-promo .content, .ui-promo .panel { padding: 1.5rem; }
+    .ui-promo .stats { gap: .5rem; }
+    .ui-promo .stats > div { padding: .85rem .7rem; }
+    .ui-promo .stats h3 { font-size: 1.5rem; }
+}
+
+/* ---------- Activities page ---------- */
+
+.activity-columns { display: grid; gap: 2rem; }
+.activity-columns h2 { font-size: var(--fs-h3); }
+.activity-columns h2 + p { margin: .25rem 0 1rem; color: var(--text-2); }
+
+/* People as one grouped list, like One UI Contacts */
+.team-list { padding: .5rem 1.25rem; border-radius: var(--r-lg); background: var(--block); }
+.team-card { display: flex; align-items: center; gap: 1rem; padding-block: .9rem; }
+.team-card + .team-card { border-top: 1px solid var(--line); }
+.team-photo { flex: none; width: 56px; height: 56px; overflow: hidden; border-radius: 50%; background: var(--fill); }
+.team-photo img { width: 100%; height: 100%; object-fit: cover; }
+.team-info h3 { font-size: var(--fs-md); }
+.team-info p { margin-top: .1rem; color: var(--text-2); font-size: var(--fs-sm); }
+
+.gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 1rem; }
+.gallery-grid .gallery-item { overflow: hidden; border-radius: var(--r-lg); background: var(--block); }
+.gallery-grid .gallery-item img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.gallery-grid .caption { padding: .9rem 1.25rem 1.1rem; font-weight: 500; }
+
+@media (min-width: 900px) {
+    .activity-columns { grid-template-columns: 340px 1fr; }
+}
+
+.social { display: flex; justify-content: center; gap: .75rem; margin-bottom: 1rem; }
+.social a {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: var(--block);
+    color: var(--text);
+    text-decoration: none;
+    transition: background-color 200ms ease;
+}
+@media (hover: hover) and (pointer: fine) { .social a:hover { background: var(--fill-hover); } }
+
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .btn, .btn-primary, .pay-btn { transition: none; }
+}
