@@ -198,17 +198,22 @@ form > .field-hint { margin-top: 1rem; }
 
 </main>
 
+<script src="js/products.js"></script>
 <script>
-// ===== Product catalog =====
-// Keys must match the data-offer ids on index.html (handbook, corporate, timeless).
-const PRODUCTS = {
-    handbook:  { name: "Global Educator's Job Search Handbook", image: "images/web/handbook.webp" },
-    corporate: { name: "Corporate To Classroom Guide",           image: "images/web/corporatebook.webp" },
-    timeless:  { name: "Timeless Job Search Strategies",         image: "" }
-};
+// Names, covers and prices come from js/products.js
+const PRODUCTS = window.ETF_PRODUCTS;
 
-const PRICE_KES = 1599;
-const PRICE_USD = 12.50;
+// A guide's own page links here with ?product=<id>, so that guide is ready to buy.
+const requested = new URLSearchParams(window.location.search).get("product");
+if (requested && Object.hasOwn(PRODUCTS, requested)) {
+    localStorage.setItem("selectedOffers", JSON.stringify([requested]));
+    // Drop the parameter, so choosing other guides later is not undone by a refresh.
+    history.replaceState(null, "", window.location.pathname);
+}
+
+const totalKes = (ids) => ids.reduce((sum, id) => sum + PRODUCTS[id].priceKes, 0);
+const totalUsd = (ids) => ids.reduce((sum, id) => sum + PRODUCTS[id].priceUsd, 0);
+
 const WORKER_URL = "https://rapid-hat-720.empowerteachernow.workers.dev";
 
 const formatKes = (n) => `KSh ${n.toLocaleString()}`;
@@ -255,14 +260,14 @@ function renderOrder() {
                 <span>
                     <span class="item-name">${p.name}</span>
                     <span class="item-meta">PDF guide</span>
-                    <span class="item-price">${formatKes(PRICE_KES)} · ${formatUsd(PRICE_USD)}</span>
+                    <span class="item-price">${formatKes(p.priceKes)} · ${formatUsd(p.priceUsd)}</span>
                 </span>
             </li>`;
     }).join("");
 
     const count = selected.length;
-    const kes = formatKes(count * PRICE_KES);
-    const usd = formatUsd(count * PRICE_USD);
+    const kes = formatKes(totalKes(selected));
+    const usd = formatUsd(totalUsd(selected));
 
     document.getElementById("totalKes").textContent = kes;
     document.getElementById("totalUsd").textContent = usd;
@@ -335,14 +340,13 @@ document.getElementById("payForm").addEventListener("submit", async (e) => {
         return;
     }
 
-    const count = selected.length;
     let amount, currency;
 
     if (selectedMethod() === "mpesa") {
-        amount = count * PRICE_KES * 100;            // KES in cents
+        amount = Math.round(totalKes(selected) * 100); // KES in cents
         currency = "KES";
     } else {
-        amount = Math.round(count * PRICE_USD * 100); // USD in cents
+        amount = Math.round(totalUsd(selected) * 100); // USD in cents
         currency = "USD";
     }
 

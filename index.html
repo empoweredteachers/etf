@@ -736,6 +736,7 @@
 
 </footer>
 
+<script src="js/products.js"></script>
 <script>
 // ===================================================================
 // Shared helpers
@@ -984,12 +985,9 @@ function handleFreeResourceClick(offer) {
     }
 }
 
-// Prices shown on this page only. The Worker / checkout.html must use their
-// OWN prices when charging, never a price sent from the browser.
-const PRODUCTS = {
-    handbook:  { priceKes: 1599, priceUsd: 12.50 },
-    corporate: { priceKes: 1599, priceUsd: 12.50 }
-};
+// Prices come from js/products.js. The Worker must charge from its OWN prices,
+// never from a price sent by the browser.
+const PRODUCTS = window.ETF_PRODUCTS;
 
 function getSelectedOffers() {
     let saved;
