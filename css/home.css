@@ -280,6 +280,11 @@ body { overflow-x: hidden; }
 #checkoutSummary { flex: 1; min-width: 0; line-height: 1.35; }
 .checkout-bar .btn { flex: none; }
 
+/* Buy buttons on the guide cards */
+.product-actions { display: grid; gap: var(--s-2); margin-top: var(--s-4); }
+.product-actions .btn { width: 100%; justify-content: center; text-align: center; }
+.product-more { display: block; padding: .75rem; text-align: center; font-weight: 500; text-decoration: underline; text-underline-offset: 3px; }
+
 /* Impact */
 .impact-grid > *, .stats > * { min-width: 0; }
 .impact-grid { display: grid; gap: var(--s-5); align-items: center; }
